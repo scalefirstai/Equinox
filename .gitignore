@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Tool caches (placeholder — extend once tech stack lands in ADR-0001)
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+.cache/
+
+# AgentNexus runtime artifacts (if code-graph is ever added)
+.codegraph/
