@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/router.tsx","./src/routes/__root.tsx","./src/routes/ddq-author.tsx","./src/routes/fv-workbench.tsx","./src/routes/index.tsx","./src/routes/model-studio.tsx","./src/routes/nav-oversight.tsx","./src/theme/index.ts","./src/theme/palette.ts","./src/theme/typography.ts"],"errors":true,"version":"5.9.3"}

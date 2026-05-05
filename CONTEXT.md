@@ -4,7 +4,9 @@
 
 ## Language
 
-Programming language(s): **TBD** (decided in design grill).
+Programming languages (per spec §3): **TypeScript** (UI), **Python** (FastAPI services + ML), **Java** (Spring Boot services).
+
+UI stack (per spec §3, §4 — revised 2026-05-04, see §11 row 7): React 18 + Vite + TanStack + **Material UI v6** + Plotly + AG Grid. Theming via `apps/web/src/theme/` with **Avenir Next** + BNY palette. Tailwind and shadcn/ui were dropped.
 
 Domain glossary:
 - **NAV** — Net Asset Value
@@ -30,15 +32,22 @@ Companion artifacts (referenced by spec, not yet in repo):
 
 ## Flagged ambiguities
 
-- **Tech stack** not chosen (resolve in `/grill-design` → ADR-0001).
-- **Deployment context** (BNY private cloud? on-prem? hybrid?) not specified — material for both security and privacy grills.
-- **Data residency** constraints implied (custody = regulated) but not enumerated — needs explicit list before privacy grill.
-- **Identity provider / authn surface** not specified — material for security grill.
-- **Persistence layer(s)** for the analytics + ML surfaces not chosen — material for design grill.
-- **DSAR / retention obligations** for fund-admin data not yet documented — material for privacy grill.
+The spec is detailed; most stack decisions are pinned. Live opens (cross-reference spec §11):
+
+- **§11 row 1** — Cube as semantic layer pending Phase 0 capacity test against BNY volume + RLS.
+- **§11 row 2** — Bruin DAC project maturity; mitigation = own a hard fork.
+- **§11 row 4** — LLM gateway: internal vs external (governance).
+- **§11 row 5** — Power BI parallel-run period.
+- **§11 row 6** — Excel-heavy users via ODBC.
+- ~~**§11 row 8** — BNY brand palette hex values~~ → DECIDED 2026-05-04 (extracted from bny.com production CSS).
+- **§11 row 9** — Avenir Next licensing for web embedding (blocks production hosting; does not block dev).
+
+Not in §11 yet, would need to be added if scoped:
+- Deployment context (BNY private cloud vs on-prem vs hybrid) — implied K8s + ArgoCD in §9, but residency/region not pinned.
+- DSAR / retention specifics for fund-admin data.
 
 ## Adoption state
 
-- AgentNexus install method: **Claude Code plugin** (`/plugin install scalefirstai/AgentNexus`) — to be run by user.
-- Workflows in scope: `/grill-me`, `/grill-design`, `/grill-security`, `/grill-privacy`.
-- Out of scope (for now): `code-graph` CLI, `/software-security`, `/security-review`.
+- AgentNexus plugin install **blocked** — `/plugin install scalefirstai/AgentNexus` returns "Marketplace not found" because the AgentNexus repo lacks `.claude-plugin/marketplace.json` and isn't published to the official Anthropic marketplace. Workaround paths: (a) clone repo and run `scripts/install-claude-code.sh`, (b) add `marketplace.json` upstream, (c) submit to https://claude.ai/settings/plugins/submit. **Deferred** — building first.
+- Direction shift: skipping the grills for now, going straight to Phase 0 / 1 implementation per spec §10.
+- Monorepo skeleton scaffolded 2026-05-04 per spec §9. `apps/web/` is buildable (Vite + React 18 + TS + MUI v6 + TanStack Router/Query, BNY palette + Avenir Next theme, four surface stub routes). All other top-level packages have placeholder READMEs only.

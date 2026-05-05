@@ -113,7 +113,7 @@ Six concentric tiers. Each tier has a single, defensible OSS stack choice and a 
 
 | Tier | Stack | Responsibility |
 |---|---|---|
-| **UI** | React 18 + TS + Vite + TanStack (Query/Router/Table) + shadcn/ui + Tailwind + Plotly + AG Grid | Four operator surfaces. Auth via OIDC. WebSocket for real-time queue updates. |
+| **UI** | React 18 + TS + Vite + TanStack (Query/Router/Table) + Material UI (MUI v6) + Plotly + AG Grid | Four operator surfaces. Auth via OIDC. WebSocket for real-time queue updates. Theming: BNY palette + Avenir Next (see §4). |
 | **BI / Analytics** | Bruin DAC (primary) + Evidence (reports) + Apache Superset (ad-hoc), all over Cube | Power-BI replacement. Code-defined dashboards, long-form reports, drag-and-drop ad-hoc. |
 | **API / BFF** | FastAPI (Python) for ML/pricing/DDQ; Spring Boot (Java) for canonical-model + ledger; Kong gateway | Two backends split by responsibility. |
 | **Orchestration** | ACE + Dagster (asset model) | Cross-service workflows as Dagster assets. ACE microservices = Dagster IO managers. |
@@ -155,9 +155,13 @@ Four operator surfaces, one shell. SPA React 18 with TanStack Router (nested rou
 ### Stack rationale
 
 - **React + TS** — hiring pool, BNY-standard.
-- **TanStack family** — Query/Router/Table cover the giant grids pricing analysts live in. AG Grid for the truly heavyweight (NAV break analysis, position-level FV).
-- **shadcn/ui** — copies code into the repo, zero lock-in. Critical in regulated FS.
-- **Tailwind** — utility classes. Design tokens (light theme, JetBrains Mono for code, Source Serif 4 for prose) as CSS variables.
+- **TanStack family** — Query/Router/Table cover the giant grids pricing analysts live in. AG Grid for the truly heavyweight (NAV break analysis, position-level FV); MUI X DataGrid for everything else.
+- **Material UI (MUI v6)** — mature, BNY-aligned (corporate React standard), accessibility-complete, predictable theming via `createTheme`. Reversal of the original shadcn/ui choice — see §11 row 7. Trade-offs: vendor lock-in to MUI's release cadence and bundle size; gained: out-of-the-box DataGrid, X-Charts, X-Date-Pickers, mature Autocomplete/Modal/Snackbar.
+- **Theming (`apps/web/src/theme/`)** — single source of truth for the BNY look:
+  - **Palette:** BNY brand colors (palette source TBD, captured in `theme/palette.ts` once provided).
+  - **Typography:** **Avenir Next** primary (`fontFamily: '"Avenir Next", "Avenir", system-ui, sans-serif'`); JetBrains Mono retained for code blocks; Avenir Next for prose (Source Serif 4 dropped).
+  - Light theme default; dark theme planned for pre-open trader hours.
+  - **Tailwind dropped** — MUI's emotion/`sx` is the styling primitive. Mixing Tailwind utility classes with MUI is fragile and was the principal reason for keeping the stacks separated.
 - **Plotly** — operator UI charts only (yield curves, tick scrubbing).
 
 ### Surface 1 — NAV Oversight
@@ -494,6 +498,9 @@ platform/
 | 4 | LLM gateway choice for DDQ | OPEN | TBD | Internal model deployment vs gateway-to-Anthropic/OpenAI. Pure governance question. |
 | 5 | Power BI parallel run period | OPEN | TBD | Cannot be a single switch. 6-month parallel run with explicit retirement criteria per dashboard. |
 | 6 | Excel-heavy users | OPEN | TBD | Phase 4 includes Excel-via-ODBC connector against Cube. |
+| 7 | UI library reversal: MUI v6 vs shadcn/ui + Tailwind | DECIDED 2026-05-04 | Selwyn | Switched to Material UI v6. Drivers: (a) BNY corporate React standard, (b) out-of-the-box DataGrid / X-Charts / X-Date-Pickers reduces bespoke component work, (c) clean theming surface for BNY palette + Avenir Next. Costs accepted: vendor lock-in to MUI release cadence; larger bundle than shadcn's vendored components; AppSec must clear MUI's transitive dependency tree. Tailwind dropped — emotion/`sx` is the styling primitive. AG Grid retained for heavyweight grids. |
+| 8 | BNY brand palette source | DECIDED 2026-05-04 | Selwyn | Palette extracted from `bny.com` production stylesheet (`/etc.clientlibs/bnymellon/clientlibs/bnym-commons/clientlib-web-refresh-theme.min.css`). Pinned in `apps/web/src/theme/palette.ts` with source URL cited in file header. Treat as production-derived approximation pending brand-book confirmation; `bnyColors.navy = #00243D` is the primary, with teal/aqua secondary family and purple/lavender accent family. |
+| 9 | Avenir Next licensing and hosting | OPEN | TBD | Avenir Next is paid (Linotype/Monotype). Need confirmation BNY's existing license covers web embedding for internal apps; otherwise host via BNY-licensed font CDN. Fallback chain handles unlicensed dev environments. |
 
 ---
 
