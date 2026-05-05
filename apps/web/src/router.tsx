@@ -2,25 +2,38 @@ import { createRootRoute, createRoute, createRouter } from '@tanstack/react-rout
 
 import { RootLayout } from './routes/__root'
 import { HomePage } from './routes/index'
-import { NavOversightPage } from './routes/nav-oversight'
-import { FvWorkbenchPage } from './routes/fv-workbench'
 import { DdqAuthorPage } from './routes/ddq-author'
-import { ModelStudioPage } from './routes/model-studio'
+import { DealWorkspacePage } from './routes/deal-workspace'
+import { CostToServePage } from './routes/cost-to-serve'
 
 const rootRoute = createRootRoute({ component: RootLayout })
 
-const indexRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: HomePage })
-const navOversightRoute = createRoute({ getParentRoute: () => rootRoute, path: '/nav-oversight', component: NavOversightPage })
-const fvWorkbenchRoute = createRoute({ getParentRoute: () => rootRoute, path: '/fv-workbench', component: FvWorkbenchPage })
-const ddqAuthorRoute = createRoute({ getParentRoute: () => rootRoute, path: '/ddq-author', component: DdqAuthorPage })
-const modelStudioRoute = createRoute({ getParentRoute: () => rootRoute, path: '/model-studio', component: ModelStudioPage })
+const indexRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  component: HomePage,
+})
+const ddqAuthorRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/ddq-author',
+  component: DdqAuthorPage,
+})
+const dealWorkspaceRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/deal-workspace',
+  component: DealWorkspacePage,
+})
+const costToServeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/cost-to-serve',
+  component: CostToServePage,
+})
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
-  navOversightRoute,
-  fvWorkbenchRoute,
   ddqAuthorRoute,
-  modelStudioRoute,
+  dealWorkspaceRoute,
+  costToServeRoute,
 ])
 
 export const router = createRouter({ routeTree })

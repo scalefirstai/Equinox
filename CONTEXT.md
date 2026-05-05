@@ -1,53 +1,66 @@
 # Equinox — CONTEXT
 
-> Working context for the BNY Pricing Analytics & DDQ Platform. Seed file — the design grill (`/grill-design`) will expand this and create `docs/adr/0001-tech-stack.md`.
+> Working context for the **BNY RFP Response & Initial-Quote Pricing Platform**. Spec: [`docs/requirements/BNY_RFP_DDQ_Platform_Spec_v3.md`](./docs/requirements/BNY_RFP_DDQ_Platform_Spec_v3.md) (v3, supersedes v1+v2). v1 archived under `docs/requirements/_archive/`.
 
-## Language
+## Domain
 
-Programming languages (per spec §3): **TypeScript** (UI), **Python** (FastAPI services + ML), **Java** (Spring Boot services).
+Per spec v3 §0:
 
-UI stack (per spec §3, §4 — revised 2026-05-04, see §11 row 7): React 18 + Vite + TanStack + **Material UI v6** + Plotly + AG Grid. Theming via `apps/web/src/theme/` with **Avenir Next** + BNY palette. Tailwind and shadcn/ui were dropped.
+- **Primary capability:** DDQ response — retrieval over historical response corpus + LLM drafting with strict citation enforcement + SME review. Headline goal: 70% reduction in RM time per DDQ.
+- **Secondary capability:** initial-quote pricing — Phase 1 = comparables + cost-floor (no model); Phase 2 = optional XGBoost band model contingent on Salesforce data quality.
+- **Out of scope:** renewals, ongoing repricing, post-close margin tracking, billing integration.
+- **Sources:** Salesforce, SharePoint, legacy DDQ repos only.
 
-Domain glossary:
-- **NAV** — Net Asset Value
-- **DDQ** — Due Diligence Questionnaire
-- **Custody / Fund Admin / Middle Office** — BNY service lines this platform supports
-- **Pricing analytics** — the analytical layer feeding NAV oversight, performance attribution, and regulatory reporting
-- **Dashboards-as-Code** — versioned BI surface alongside UI/backend/ML
+## Language and stack
 
-## Relationships
+- TypeScript (UI) · Python (FastAPI services + Phase 2 ML) · Java (Spring Boot deal-svc, sf-sync-svc — deferred until post-skeleton)
+- UI (per spec v3 §4 + §11 row 10): React 18 + Vite + TanStack + **Material UI v6** + Plotly + AG Grid. Theming via `apps/web/src/theme/` with **Avenir Next** + BNY palette (sourced from bny.com production CSS).
+- Storage (walking-skeleton, per §11 row 11): **embedded DuckDB** at `services/rfp-ddq-svc/data/equinox.duckdb`, gitignored, seeded from `data/seed.sql`. Production trio (S3 Iceberg + Postgres + OpenSearch) deferred.
 
-This platform is one workload inside the broader **ScaleFirst** ecosystem. The following components are referenced by the spec and treated as **external / given** (not in scope for grilling — assumed trusted dependencies):
+## Domain glossary
 
-- **ACE** — workflow orchestration
-- **RECON-AI** — four-level reconciliation
-- **ContextSubstrate** — executable ADRs
-- **AgentVault** — agent trust registry
-- **SecureFlow** — security enforcement
-- **ACCEL-DSL** — regulatory rule language
-- **ElectronDSL** — calculation DSL
+- **DDQ** — Due Diligence Questionnaire (sent by prospects/regulators to RFP respondents)
+- **RFP** — Request for Proposal (prospect issues an RFP; RM responds with proposal + DDQ answers + pricing)
+- **RM** — Relationship Manager (primary platform user)
+- **SME** — Subject Matter Expert (InfoSec / BCP / Compliance / Operations — review queue)
+- **Service lines** — Custody, Asset Servicing, Fund Admin, Middle Office (the four BNY product areas in scope)
+- **Cost-to-serve** — owner-maintained unit-cost build-up; floor for recommended pricing (no billing data → no automated reconciliation)
+- **Citation grounding** — every LLM-drafted claim must point to a chunk_id; uncited claims are rejected by the validator
 
-Companion artifacts (referenced by spec, not yet in repo):
-- `BNY_Pricing_Analytics_OSS_Research.docx` — seven-layer OSS landscape, ORE deep-dive, ACE-fit analysis
+## Surfaces (per v3 §5)
 
-## Flagged ambiguities
+1. **DDQ Author (centerpiece)** — left = questionnaire tree; center = drafting editor with inline citations; right = source viewer. Bulk operations + SME review queue + submission packaging.
+2. **Deal Workspace** — RFP intake; Pricing tab shows comparable deals + cost floor + policy guardrails (Phase 1) and recommended price band (Phase 2).
+3. **Cost-to-Serve Studio** — service-line owners maintain unit costs; freshness dashboards.
+4. **Model Studio** — Phase 2+ only.
 
-The spec is detailed; most stack decisions are pinned. Live opens (cross-reference spec §11):
+## Services (per v3 §6)
 
-- **§11 row 1** — Cube as semantic layer pending Phase 0 capacity test against BNY volume + RLS.
-- **§11 row 2** — Bruin DAC project maturity; mitigation = own a hard fork.
-- **§11 row 4** — LLM gateway: internal vs external (governance).
-- **§11 row 5** — Power BI parallel-run period.
-- **§11 row 6** — Excel-heavy users via ODBC.
-- ~~**§11 row 8** — BNY brand palette hex values~~ → DECIDED 2026-05-04 (extracted from bny.com production CSS).
-- **§11 row 9** — Avenir Next licensing for web embedding (blocks production hosting; does not block dev).
+Production target:
+- **FastAPI:** ddq-svc (centerpiece), pricing-svc, ml-svc (Phase 2), dac-svc
+- **Spring Boot:** deal-svc, sf-sync-svc
 
-Not in §11 yet, would need to be added if scoped:
-- Deployment context (BNY private cloud vs on-prem vs hybrid) — implied K8s + ArgoCD in §9, but residency/region not pinned.
-- DSAR / retention specifics for fund-admin data.
+**Walking-skeleton stage** (per §11 row 9): single combined `services/rfp-ddq-svc/` (FastAPI + DuckDB) subsumes ddq + pricing. Production deployment must split per §6 — trigger conditions documented in §11 row 9.
+
+## Out-of-scope ScaleFirst components
+
+External / given (do not build, do not threat-model): ACE (orchestration tier in v3 §4), the rest of the family (RECON-AI, ContextSubstrate, AgentVault, SecureFlow, ACCEL-DSL, ElectronDSL) is referenced in the broader BNY context but not directly in v3.
+
+## Live opens (cross-reference v3 §11)
+
+- §11 row 1 — DDQ corpus quality (Risk #1)
+- §11 row 2 — Salesforce data capture quality (gates Phase 2 ML)
+- §11 row 3 — Cost-model drift without billing
+- §11 row 4 — LLM gateway (internal vs Anthropic / OpenAI)
+- §11 row 5 — Compliance review of LLM-drafted content
+- §11 row 6 — RM adoption + UX
+- §11 row 7 — Phase 2 viability gate
+- §11 row 8 — Power BI parallel run
+
+Decided 2026-05-04: row 9 (combined rfp-ddq-svc), row 10 (MUI v6), row 11 (DuckDB embedded).
 
 ## Adoption state
 
-- AgentNexus plugin install **blocked** — `/plugin install scalefirstai/AgentNexus` returns "Marketplace not found" because the AgentNexus repo lacks `.claude-plugin/marketplace.json` and isn't published to the official Anthropic marketplace. Workaround paths: (a) clone repo and run `scripts/install-claude-code.sh`, (b) add `marketplace.json` upstream, (c) submit to https://claude.ai/settings/plugins/submit. **Deferred** — building first.
-- Direction shift: skipping the grills for now, going straight to Phase 0 / 1 implementation per spec §10.
-- Monorepo skeleton scaffolded 2026-05-04 per spec §9. `apps/web/` is buildable (Vite + React 18 + TS + MUI v6 + TanStack Router/Query, BNY palette + Avenir Next theme, four surface stub routes). All other top-level packages have placeholder READMEs only.
+- Walking-skeleton stage: UI shell ✓ (MUI + theme), `services/rfp-ddq-svc/` (FastAPI + DuckDB) being scaffolded.
+- AgentNexus plugin install **blocked** (`/plugin install scalefirstai/AgentNexus` → "Marketplace not found", repo lacks `.claude-plugin/marketplace.json`). Workarounds: clone + run `scripts/install-claude-code.sh`, add `marketplace.json` upstream, or submit to https://claude.ai/settings/plugins/submit. Deferred — building first.
+- Grills (`/grill-design`, etc.) deferred until walking skeleton lands.

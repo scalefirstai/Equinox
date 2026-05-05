@@ -1,43 +1,46 @@
-# Equinox — BNY Pricing Analytics & DDQ Platform
+# Equinox — BNY RFP Response & Initial-Quote Pricing Platform
 
-Monorepo skeleton for the BNY Pricing Analytics + DDQ platform. Source-of-truth spec: [`docs/requirements/BNY_Platform_Spec.md`](./docs/requirements/BNY_Platform_Spec.md). Working context: [`CONTEXT.md`](./CONTEXT.md).
+AI co-pilot for BNY's RFP response process. **Primary capability:** DDQ response — retrieval over historical corpus + LLM drafting with citation enforcement. **Secondary capability:** initial-quote pricing (comparables + cost-floor in Phase 1; ML band recommendation in Phase 2 if Salesforce data permits).
 
-## Layout (per spec §9)
+Spec: [`docs/requirements/BNY_RFP_DDQ_Platform_Spec_v3.md`](./docs/requirements/BNY_RFP_DDQ_Platform_Spec_v3.md) (v3 supersedes v1+v2). Context: [`CONTEXT.md`](./CONTEXT.md).
 
-| Path | Purpose | Spec ref |
-|---|---|---|
-| `apps/web/` | React 18 + TS + Vite + MUI v6 — four operator surfaces | §3, §4 |
-| `services/pricing-svc/` | FastAPI — wraps ORE | §5 |
-| `services/ml-svc/` | FastAPI — MLflow client wrapper | §5 |
-| `services/ddq-svc/` | FastAPI — retrieval + drafting | §5 |
-| `services/dac-svc/` | FastAPI — Bruin DAC server | §5 |
-| `services/canonical-svc/` | Spring Boot — canonical fund model CRUD | §5 |
-| `services/ledger-svc/` | Spring Boot — overrides + audit | §5 |
-| `pipelines/` | Dagster project | §3, §8 |
-| `semantic/` | Cube schemas | §3, §7 |
-| `dashboards/` | Bruin DAC TSX/YAML | §6 |
-| `reports/` | Evidence project | §6 |
-| `models/` | ML training scripts | §3, §8 |
-| `features/` | Feast feature definitions | §3, §8 |
-| `legend/` | FINOS Legend PURE models | §3, §9 |
-| `morphir/` | FINOS Morphir methodology rules | §3 |
-| `accel/` | ACCEL-DSL validation rules | §3 |
-| `charts/` | Helm charts | §9 |
-| `ci/` | Pipeline definitions | §9 |
-| `docs/` | RFCs, threat models, PIAs, ADRs (AgentNexus targets) | — |
+## Walking-skeleton stage
 
-## Status
+Currently building the minimum end-to-end loop: **React UI → `rfp-ddq-svc` → embedded DuckDB → back**. v3 spec separates `ddq-svc` and `pricing-svc`; the combined `rfp-ddq-svc` is a walking-skeleton expedient (decision recorded in spec §11 row 9). Production split scheduled.
 
-Skeleton — Phase 0 per spec §10. Only `apps/web/` has buildable scaffolding (MUI v6 + BNY theme + Avenir Next + four routed surface stubs). All other packages are placeholders awaiting their respective phase.
+## Layout
 
-## Quick start
+| Path | Purpose | Spec ref | Status |
+|---|---|---|---|
+| `apps/web/` | React 18 + TS + Vite + MUI v6 — three surfaces | §4, §5 | UI shell scaffolded |
+| `services/rfp-ddq-svc/` | **Combined** FastAPI service (DDQ + pricing) over embedded DuckDB | §6 + §11 row 9 | scaffolding |
+| `pipelines/` | Dagster — corpus build, indexing, SF refresh | §4 | placeholder |
+| `semantic/` | Cube schemas | §4 | placeholder |
+| `dashboards/` | Bruin DAC TSX/YAML — DDQ throughput, corpus health, pipeline | §9 Track A | placeholder |
+| `reports/` | Evidence — RFP postmortems, QBRs | §9 Track B+ | placeholder |
+| `models/` | XGBoost training scripts (Phase 2+) | §8 Phase 2 | placeholder |
+| `charts/` | Helm charts | §6 | placeholder |
+| `ci/` | Pipeline definitions | §6 | placeholder |
+| `docs/` | RFCs, threat models, PIAs, ADRs; spec lives under `docs/requirements/` | — | spec only |
+
+Deferred until post-skeleton (per spec §6): `services/pricing-svc/` (split out of rfp-ddq-svc), `services/ml-svc/` (Phase 2), `services/dac-svc/`, `services/deal-svc/` (Spring Boot), `services/sf-sync-svc/` (Spring Boot).
+
+## Quick start (walking skeleton)
 
 ```bash
-cd apps/web && npm install && npm run dev
+# 1. Backend — FastAPI + DuckDB
+cd services/rfp-ddq-svc
+uv sync --extra dev
+uv run uvicorn rfp_ddq_svc.main:app --reload --port 8000
+
+# 2. Frontend — Vite dev server (in another shell)
+cd apps/web
+npm install   # only first time
+npm run dev   # http://localhost:5173
 ```
 
-Opens `http://localhost:5173` with the BNY-themed shell and four surface routes (NAV Oversight, FV Workbench, DDQ Author, Model Studio) as stubs.
+Visit http://localhost:5173. The home page hits `/healthz` on the service; the DDQ Author surface calls `/retrieve` against seeded DuckDB corpus and renders citations.
 
 ## Live decision log
 
-See [`docs/requirements/BNY_Platform_Spec.md` §11](./docs/requirements/BNY_Platform_Spec.md#11-risks-and-open-decisions).
+See spec §11 (`BNY_RFP_DDQ_Platform_Spec_v3.md`).

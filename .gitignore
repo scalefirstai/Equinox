@@ -6,14 +6,36 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Tool caches (placeholder — extend once tech stack lands in ADR-0001)
+# JS / TS
 node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Python
 .venv/
 __pycache__/
 *.pyc
-dist/
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Java
+target/
+.gradle/
 build/
+*.class
+
+# General build / cache
 .cache/
+
+# Local env
+.env
+.env.local
 
 # AgentNexus runtime artifacts (if code-graph is ever added)
 .codegraph/

@@ -29,14 +29,33 @@ export function RootLayout() {
             Equinox
           </Typography>
           <Box component="nav" sx={{ display: 'flex', gap: 0.5, flexGrow: 1 }}>
-            <Link to="/" style={linkStyle} activeProps={{ style: activeLinkStyle }}>Overview</Link>
-            <Link to="/nav-oversight" style={linkStyle} activeProps={{ style: activeLinkStyle }}>NAV Oversight</Link>
-            <Link to="/fv-workbench" style={linkStyle} activeProps={{ style: activeLinkStyle }}>FV Workbench</Link>
-            <Link to="/ddq-author" style={linkStyle} activeProps={{ style: activeLinkStyle }}>DDQ Author</Link>
-            <Link to="/model-studio" style={linkStyle} activeProps={{ style: activeLinkStyle }}>Model Studio</Link>
+            <Link to="/" style={linkStyle} activeProps={{ style: activeLinkStyle }}>
+              Overview
+            </Link>
+            <Link
+              to="/ddq-author"
+              style={linkStyle}
+              activeProps={{ style: activeLinkStyle }}
+            >
+              DDQ Author
+            </Link>
+            <Link
+              to="/deal-workspace"
+              style={linkStyle}
+              activeProps={{ style: activeLinkStyle }}
+            >
+              Deal Workspace
+            </Link>
+            <Link
+              to="/cost-to-serve"
+              style={linkStyle}
+              activeProps={{ style: activeLinkStyle }}
+            >
+              Cost-to-Serve
+            </Link>
           </Box>
           <Typography variant="body2" sx={{ opacity: 0.85 }}>
-            BNY Pricing Analytics &amp; DDQ
+            BNY RFP DDQ &amp; Pricing
           </Typography>
         </Toolbar>
       </AppBar>
