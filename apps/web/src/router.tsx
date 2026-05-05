@@ -2,9 +2,10 @@ import { createRootRoute, createRoute, createRouter } from '@tanstack/react-rout
 
 import { RootLayout } from './routes/__root'
 import { HomePage } from './routes/index'
-import { DdqAuthorPage } from './routes/ddq-author'
-import { DealWorkspacePage } from './routes/deal-workspace'
+import { ActiveDealsPage } from './routes/active-deals'
 import { CostToServePage } from './routes/cost-to-serve'
+import { DdqAuthorPage } from './routes/ddq-author'
+import { DealWorkbenchPage } from './routes/deal-workbench'
 
 const rootRoute = createRootRoute({ component: RootLayout })
 
@@ -13,15 +14,20 @@ const indexRoute = createRoute({
   path: '/',
   component: HomePage,
 })
+const activeDealsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/active-deals',
+  component: ActiveDealsPage,
+})
+const dealWorkbenchRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/deal-workbench/$dealId',
+  component: DealWorkbenchPage,
+})
 const ddqAuthorRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/ddq-author',
   component: DdqAuthorPage,
-})
-const dealWorkspaceRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/deal-workspace',
-  component: DealWorkspacePage,
 })
 const costToServeRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -31,8 +37,9 @@ const costToServeRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
+  activeDealsRoute,
+  dealWorkbenchRoute,
   ddqAuthorRoute,
-  dealWorkspaceRoute,
   costToServeRoute,
 ])
 

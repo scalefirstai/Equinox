@@ -1,0 +1,323 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": "transparent"
+    },
+    "axis": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#0B2545",
+      "labelFont": "JetBrains Mono, Consolas, monospace",
+      "titleFont": "Source Serif 4, Georgia, serif",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleFontWeight": 600,
+      "gridColor": "#E5E9EE",
+      "domainColor": "#E5E9EE",
+      "tickColor": "#E5E9EE"
+    },
+    "background": "#FAFAFA",
+    "legend": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#0B2545",
+      "labelFont": "JetBrains Mono, Consolas, monospace",
+      "titleFont": "Source Serif 4, Georgia, serif"
+    },
+    "title": {
+      "color": "#0B2545",
+      "font": "Source Serif 4, Georgia, serif",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "anchor": "start"
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "color": "#D5E8F0",
+        "height": 14,
+        "opacity": 0.9
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "service_line",
+            "title": "Service line",
+            "type": "nominal"
+          },
+          {
+            "field": "ci_low_bps",
+            "format": ".1f",
+            "title": "CI low",
+            "type": "quantitative"
+          },
+          {
+            "field": "ci_high_bps",
+            "format": ".1f",
+            "title": "CI high",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "ci_low_bps",
+          "scale": {
+            "zero": false
+          },
+          "title": "Fee (basis points)",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "ci_high_bps"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 200,
+            "labelPadding": 10
+          },
+          "field": "service_line",
+          "sort": [
+            "Custody",
+            "Asset Servicing",
+            "Fund Admin",
+            "Middle Office"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "color": "#147A8B",
+        "filled": true,
+        "size": 180,
+        "stroke": "#0B2545",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "service_line",
+            "title": "Service line",
+            "type": "nominal"
+          },
+          {
+            "field": "recommended_bps",
+            "format": ".1f",
+            "title": "Recommended",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "recommended_bps",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 200,
+            "labelPadding": 10
+          },
+          "field": "service_line",
+          "sort": [
+            "Custody",
+            "Asset Servicing",
+            "Fund Admin",
+            "Middle Office"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "tick",
+        "color": "#E0A24C",
+        "size": 22,
+        "thickness": 3
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "service_line",
+            "title": "Service line",
+            "type": "nominal"
+          },
+          {
+            "field": "floor_bps",
+            "format": ".1f",
+            "title": "Cost floor",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "floor_bps",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 200,
+            "labelPadding": 10
+          },
+          "field": "service_line",
+          "sort": [
+            "Custody",
+            "Asset Servicing",
+            "Fund Admin",
+            "Middle Office"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "tick",
+        "color": "#8A94A6",
+        "size": 22,
+        "strokeDash": [
+          3,
+          3
+        ],
+        "thickness": 2
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "service_line",
+            "title": "Service line",
+            "type": "nominal"
+          },
+          {
+            "field": "policy_ceiling_bps",
+            "format": ".1f",
+            "title": "Policy ceiling",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "policy_ceiling_bps",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 200,
+            "labelPadding": 10
+          },
+          "field": "service_line",
+          "sort": [
+            "Custody",
+            "Asset Servicing",
+            "Fund Admin",
+            "Middle Office"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "color": "#0B2545",
+        "filled": true,
+        "shape": "diamond",
+        "size": 200,
+        "stroke": "white",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "service_line",
+            "title": "Service line",
+            "type": "nominal"
+          },
+          {
+            "field": "proposed_bps",
+            "format": ".1f",
+            "title": "Your proposal",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "proposed_bps",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 200,
+            "labelPadding": 10
+          },
+          "field": "service_line",
+          "sort": [
+            "Custody",
+            "Asset Servicing",
+            "Fund Admin",
+            "Middle Office"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "isValid(datum.proposed_bps)"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "name": "data-b49310f61d9ec8372d0de97d834da38e"
+  },
+  "height": {
+    "step": 46
+  },
+  "title": "Recommended Price Band by Service Line",
+  "width": 600,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-b49310f61d9ec8372d0de97d834da38e": [
+      {
+        "service_line": "Custody",
+        "recommended_bps": 3.4,
+        "ci_low_bps": 2.8,
+        "ci_high_bps": 4.1,
+        "floor_bps": 2.2,
+        "policy_ceiling_bps": 5.5,
+        "proposed_bps": 3.6
+      },
+      {
+        "service_line": "Asset Servicing",
+        "recommended_bps": 1.9,
+        "ci_low_bps": 1.5,
+        "ci_high_bps": 2.4,
+        "floor_bps": 1.1,
+        "policy_ceiling_bps": 3.5,
+        "proposed_bps": 2.0
+      },
+      {
+        "service_line": "Fund Admin",
+        "recommended_bps": 7.5,
+        "ci_low_bps": 6.2,
+        "ci_high_bps": 8.8,
+        "floor_bps": 5.0,
+        "policy_ceiling_bps": 12.0,
+        "proposed_bps": 7.0
+      },
+      {
+        "service_line": "Middle Office",
+        "recommended_bps": 4.2,
+        "ci_low_bps": 3.5,
+        "ci_high_bps": 4.9,
+        "floor_bps": 2.8,
+        "policy_ceiling_bps": 6.5,
+        "proposed_bps": 4.5
+      }
+    ]
+  }
+}

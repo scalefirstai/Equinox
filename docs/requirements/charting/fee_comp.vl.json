@@ -1,0 +1,165 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": "transparent"
+    },
+    "axis": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#0B2545",
+      "labelFont": "JetBrains Mono, Consolas, monospace",
+      "titleFont": "Source Serif 4, Georgia, serif",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleFontWeight": 600,
+      "gridColor": "#E5E9EE",
+      "domainColor": "#E5E9EE",
+      "tickColor": "#E5E9EE"
+    },
+    "background": "#FAFAFA",
+    "legend": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#0B2545",
+      "labelFont": "JetBrains Mono, Consolas, monospace",
+      "titleFont": "Source Serif 4, Georgia, serif"
+    },
+    "title": {
+      "color": "#0B2545",
+      "font": "Source Serif 4, Georgia, serif",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "anchor": "start"
+    }
+  },
+  "data": {
+    "name": "data-c19a4acc9f24824ecbe92d3b3c9a5efa"
+  },
+  "mark": {
+    "type": "bar",
+    "stroke": "white",
+    "strokeWidth": 1.2
+  },
+  "encoding": {
+    "color": {
+      "field": "part_label",
+      "legend": {
+        "orient": "top",
+        "title": null
+      },
+      "scale": {
+        "domain": [
+          "Cost-to-serve",
+          "Margin"
+        ],
+        "range": [
+          "#8A94A6",
+          "#147A8B"
+        ]
+      },
+      "type": "nominal"
+    },
+    "order": {
+      "field": "part_label",
+      "sort": "ascending",
+      "type": "nominal"
+    },
+    "tooltip": [
+      {
+        "field": "service_line",
+        "title": "Service line",
+        "type": "nominal"
+      },
+      {
+        "field": "part_label",
+        "title": "Component",
+        "type": "nominal"
+      },
+      {
+        "field": "bps",
+        "format": ".1f",
+        "title": "bps",
+        "type": "quantitative"
+      }
+    ],
+    "x": {
+      "aggregate": "sum",
+      "field": "bps",
+      "stack": "zero",
+      "title": "Fee (bps)",
+      "type": "quantitative"
+    },
+    "y": {
+      "axis": {
+        "labelLimit": 200
+      },
+      "field": "service_line",
+      "sort": [
+        "Custody",
+        "Asset Servicing",
+        "Fund Admin",
+        "Middle Office"
+      ],
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "height": {
+    "step": 36
+  },
+  "title": "Total Fee Composition by Service Line",
+  "width": 560,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-c19a4acc9f24824ecbe92d3b3c9a5efa": [
+      {
+        "service_line": "Custody",
+        "part": "cost_bps",
+        "bps": 2.2,
+        "part_label": "Cost-to-serve"
+      },
+      {
+        "service_line": "Asset Servicing",
+        "part": "cost_bps",
+        "bps": 1.1,
+        "part_label": "Cost-to-serve"
+      },
+      {
+        "service_line": "Fund Admin",
+        "part": "cost_bps",
+        "bps": 5.0,
+        "part_label": "Cost-to-serve"
+      },
+      {
+        "service_line": "Middle Office",
+        "part": "cost_bps",
+        "bps": 2.8,
+        "part_label": "Cost-to-serve"
+      },
+      {
+        "service_line": "Custody",
+        "part": "margin_bps",
+        "bps": 1.4,
+        "part_label": "Margin"
+      },
+      {
+        "service_line": "Asset Servicing",
+        "part": "margin_bps",
+        "bps": 0.9,
+        "part_label": "Margin"
+      },
+      {
+        "service_line": "Fund Admin",
+        "part": "margin_bps",
+        "bps": 2.0,
+        "part_label": "Margin"
+      },
+      {
+        "service_line": "Middle Office",
+        "part": "margin_bps",
+        "bps": 1.7,
+        "part_label": "Margin"
+      }
+    ]
+  }
+}

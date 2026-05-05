@@ -1,0 +1,151 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": "transparent"
+    },
+    "axis": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#0B2545",
+      "labelFont": "JetBrains Mono, Consolas, monospace",
+      "titleFont": "Source Serif 4, Georgia, serif",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleFontWeight": 600,
+      "gridColor": "#E5E9EE",
+      "domainColor": "#E5E9EE",
+      "tickColor": "#E5E9EE"
+    },
+    "background": "#FAFAFA",
+    "legend": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#0B2545",
+      "labelFont": "JetBrains Mono, Consolas, monospace",
+      "titleFont": "Source Serif 4, Georgia, serif"
+    },
+    "title": {
+      "color": "#0B2545",
+      "font": "Source Serif 4, Georgia, serif",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "anchor": "start"
+    }
+  },
+  "data": {
+    "name": "data-0becd78802dc6a0b2d4185dd7d581358"
+  },
+  "mark": {
+    "type": "bar",
+    "stroke": "white",
+    "strokeWidth": 0.8
+  },
+  "encoding": {
+    "color": {
+      "condition": {
+        "test": "datum.shap_value > 0",
+        "value": "#C25450"
+      },
+      "value": "#2A9D8F"
+    },
+    "tooltip": [
+      {
+        "field": "feature",
+        "title": "Feature",
+        "type": "nominal"
+      },
+      {
+        "field": "feature_value",
+        "title": "Value",
+        "type": "nominal"
+      },
+      {
+        "field": "shap_value",
+        "format": "+.2f",
+        "title": "Contribution (bps)",
+        "type": "quantitative"
+      }
+    ],
+    "x": {
+      "field": "shap_value",
+      "scale": {
+        "zero": true
+      },
+      "title": "Contribution to recommended fee (bps)",
+      "type": "quantitative"
+    },
+    "y": {
+      "axis": {
+        "labelLimit": 240
+      },
+      "field": "feature",
+      "sort": {
+        "field": "abs_shap",
+        "order": "descending"
+      },
+      "title": null,
+      "type": "nominal"
+    }
+  },
+  "height": {
+    "step": 28
+  },
+  "title": {
+    "text": "Why this price was recommended (top features)",
+    "subtitle": "Base price: 4.5 bps \u00b7 red = pushed price up, green = pushed price down"
+  },
+  "width": 560,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-0becd78802dc6a0b2d4185dd7d581358": [
+      {
+        "feature": "Complexity: derivatives, illiquid",
+        "shap_value": 0.7,
+        "feature_value": "High",
+        "abs_shap": 0.7
+      },
+      {
+        "feature": "Prospect AUM ($4.2B)",
+        "shap_value": -0.6,
+        "feature_value": "$4.2B",
+        "abs_shap": 0.6
+      },
+      {
+        "feature": "Jurisdictions: 4",
+        "shap_value": 0.5,
+        "feature_value": "4 jurisdictions",
+        "abs_shap": 0.5
+      },
+      {
+        "feature": "Existing client relationship",
+        "shap_value": -0.4,
+        "feature_value": "Yes",
+        "abs_shap": 0.4
+      },
+      {
+        "feature": "Asset mix: 60% fixed income",
+        "shap_value": 0.3,
+        "feature_value": "60% FI",
+        "abs_shap": 0.3
+      },
+      {
+        "feature": "Recent comp loss to State Street",
+        "shap_value": -0.3,
+        "feature_value": "$3.2B deal Q1",
+        "abs_shap": 0.3
+      },
+      {
+        "feature": "Service bundle: Custody+FA",
+        "shap_value": 0.2,
+        "feature_value": "Custody, Fund Admin",
+        "abs_shap": 0.2
+      },
+      {
+        "feature": "Year-end push (Dec)",
+        "shap_value": -0.15,
+        "feature_value": "Dec window",
+        "abs_shap": 0.15
+      }
+    ]
+  }
+}

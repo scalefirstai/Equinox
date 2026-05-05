@@ -1,9 +1,11 @@
 -- Equinox walking-skeleton seed.
--- Idempotent: CREATE TABLE IF NOT EXISTS + INSERT ... ON CONFLICT DO NOTHING.
+-- Idempotent overall: ddq_chunks + unit_costs use CREATE IF NOT EXISTS + INSERT ON CONFLICT;
+-- deal-related tables (deals, fee_lines, complexity_subscores, reference_deals) are
+-- DROP+RECREATE on every startup because the schema evolves with the prototype data shapes.
 -- Real production schemas land in S3 Iceberg / Postgres / OpenSearch (spec §4 + §11 row 11).
 
 -------------------------------------------------------------------------------
--- DDQ corpus
+-- DDQ corpus (stable shape)
 -------------------------------------------------------------------------------
 
 CREATE TABLE IF NOT EXISTS ddq_chunks (
@@ -96,43 +98,7 @@ INSERT INTO ddq_chunks (id, source_uri, chunk_type, title, content, service_line
 ON CONFLICT (id) DO NOTHING;
 
 -------------------------------------------------------------------------------
--- Deals (Salesforce-shaped)
--------------------------------------------------------------------------------
-
-CREATE TABLE IF NOT EXISTS deals (
-    id                TEXT PRIMARY KEY,
-    account_name      TEXT NOT NULL,
-    prospect_type     TEXT NOT NULL,        -- AssetManager | PensionFund | Insurance | Endowment | SovereignWealth
-    service_lines     TEXT NOT NULL,        -- comma-separated
-    aum_usd_m         NUMERIC,
-    stage             TEXT NOT NULL,        -- qualified | proposal | won | lost
-    quoted_fee_bps    NUMERIC,              -- basis points on AUM
-    close_date        DATE,
-    competitor        TEXT,
-    loss_reason       TEXT,
-    rfp_received_at   TIMESTAMP,
-    rm_owner          TEXT
-);
-
-INSERT INTO deals VALUES
-('DEAL-1001', 'Acme Pension Trust',         'PensionFund',     'Custody,FundAdmin',                15000,  'won',      4.2, '2025-08-15', 'State Street',     NULL,                                       '2025-05-20 09:00:00', 'rm.smith@bny.com'),
-('DEAL-1002', 'Beta Asset Management',       'AssetManager',    'Custody,FundAdmin,MiddleOffice',   42000,  'won',      3.5, '2025-10-02', 'Northern Trust',   NULL,                                       '2025-07-04 10:15:00', 'rm.jones@bny.com'),
-('DEAL-1003', 'Gamma Insurance Group',       'Insurance',       'Custody,AssetServicing',           28000,  'won',      4.8, '2025-11-20', 'JPMorgan',         NULL,                                       '2025-08-30 14:00:00', 'rm.smith@bny.com'),
-('DEAL-1004', 'Delta University Endowment',  'Endowment',       'Custody,FundAdmin',                 4500,  'won',      6.0, '2025-09-10', 'Northern Trust',   NULL,                                       '2025-06-15 11:30:00', 'rm.patel@bny.com'),
-('DEAL-1005', 'Epsilon Pension System',      'PensionFund',     'Custody,FundAdmin,MiddleOffice',   85000,  'won',      3.0, '2026-02-12', 'State Street',     NULL,                                       '2025-11-08 08:30:00', 'rm.jones@bny.com'),
-('DEAL-1006', 'Zeta Hedge Capital',          'AssetManager',    'FundAdmin,MiddleOffice',            6500,  'won',      8.5, '2026-01-25', 'SS&C',             NULL,                                       '2025-10-20 13:45:00', 'rm.patel@bny.com'),
-
-('DEAL-1007', 'Eta Sovereign Wealth',        'SovereignWealth', 'Custody,AssetServicing',          120000,  'lost',     2.5, '2025-12-05', 'JPMorgan',         'price-only — competitor 50bps under',     '2025-09-01 15:00:00', 'rm.smith@bny.com'),
-('DEAL-1008', 'Theta Pension',                'PensionFund',     'FundAdmin',                         8500,  'lost',     7.2, '2025-10-30', 'Northern Trust',   'incumbent retained',                       '2025-08-15 09:30:00', 'rm.patel@bny.com'),
-('DEAL-1009', 'Iota Mutual Insurance',        'Insurance',       'Custody,FundAdmin',                12000,  'lost',     4.5, '2026-01-10', 'State Street',     'capability gap — APAC custody depth',     '2025-10-25 10:00:00', 'rm.jones@bny.com'),
-('DEAL-1010', 'Kappa Family Office',          'AssetManager',    'Custody',                           1200,  'lost',     9.0, '2025-09-22', 'Northern Trust',   'too small for our service tier',          '2025-07-30 16:20:00', 'rm.patel@bny.com'),
-
-('DEAL-1011', 'Lambda Pension Fund',          'PensionFund',     'Custody,FundAdmin,MiddleOffice',   34000,  'proposal', 3.8, '2026-06-30', 'State Street',     NULL,                                       '2026-04-15 09:00:00', 'rm.smith@bny.com'),
-('DEAL-1012', 'Mu Asset Management Ltd',      'AssetManager',    'FundAdmin,MiddleOffice',           18500,  'proposal', 5.0, '2026-07-15', 'SS&C',             NULL,                                       '2026-04-28 11:30:00', 'rm.jones@bny.com')
-ON CONFLICT (id) DO NOTHING;
-
--------------------------------------------------------------------------------
--- Cost-to-serve unit costs (owner-maintained per spec §1 Implication 4 + §5 Surface 3)
+-- Cost-to-serve unit costs (stable shape)
 -------------------------------------------------------------------------------
 
 CREATE TABLE IF NOT EXISTS unit_costs (
@@ -140,7 +106,7 @@ CREATE TABLE IF NOT EXISTS unit_costs (
     service_line    TEXT NOT NULL,
     component       TEXT NOT NULL,
     unit_cost_usd   NUMERIC NOT NULL,
-    unit_basis      TEXT NOT NULL,         -- per_account_month, per_transaction, per_NAV_strike, etc.
+    unit_basis      TEXT NOT NULL,
     last_reviewed   DATE NOT NULL,
     owner           TEXT NOT NULL
 );
@@ -151,17 +117,140 @@ INSERT INTO unit_costs VALUES
 (3,  'Custody',         'Trade settlement (developed markets)',       2.10, 'per_transaction',            '2026-04-01', 'custody.lead@bny.com'),
 (4,  'Custody',         'Trade settlement (emerging markets)',        4.50, 'per_transaction',            '2025-10-15', 'custody.lead@bny.com'),
 (5,  'Custody',         'Corporate action processing',                3.75, 'per_event',                  '2026-04-01', 'custody.lead@bny.com'),
-
 (6,  'AssetServicing',  'NAV strike (single-class fund)',            85.00, 'per_NAV_strike',             '2026-03-20', 'as.lead@bny.com'),
 (7,  'AssetServicing',  'NAV strike (multi-class fund, per class)',  18.00, 'per_share_class_strike',     '2026-03-20', 'as.lead@bny.com'),
 (8,  'AssetServicing',  'Investor transfer agency',                   2.40, 'per_investor_record_month',  '2025-09-30', 'as.lead@bny.com'),
-
 (9,  'FundAdmin',       'NAV strike (single-class fund)',            95.00, 'per_NAV_strike',             '2026-04-15', 'fa.lead@bny.com'),
 (10, 'FundAdmin',       'NAV strike (multi-class fund, per class)',  22.00, 'per_share_class_strike',     '2026-04-15', 'fa.lead@bny.com'),
 (11, 'FundAdmin',       'Audit support liaison',                    180.00, 'per_hour',                   '2026-04-15', 'fa.lead@bny.com'),
 (12, 'FundAdmin',       'Annual financial statements preparation',  4500.00, 'per_fund_per_year',         '2026-04-15', 'fa.lead@bny.com'),
-
 (13, 'MiddleOffice',    'Trade reconciliation',                       0.85, 'per_trade',                  '2026-04-05', 'mo.lead@bny.com'),
 (14, 'MiddleOffice',    'FX trade reconciliation',                    1.15, 'per_FX_trade',               '2026-04-05', 'mo.lead@bny.com'),
 (15, 'MiddleOffice',    'Reconciliation break investigation',        45.00, 'per_break_resolved',         '2026-04-05', 'mo.lead@bny.com')
 ON CONFLICT (id) DO NOTHING;
+
+-------------------------------------------------------------------------------
+-- Deals + Fee lines + Complexity + Reference deals
+-- Shapes adopted from docs/requirements/ux/pricing-workbench.jsx (spec §11 row 13).
+-- DROP+RECREATE on every startup because schema evolves with the mockup.
+-------------------------------------------------------------------------------
+
+DROP TABLE IF EXISTS fee_lines;
+DROP TABLE IF EXISTS complexity_subscores;
+DROP TABLE IF EXISTS reference_deals;
+DROP TABLE IF EXISTS deals;
+
+CREATE TABLE deals (
+    id              TEXT PRIMARY KEY,
+    client          TEXT NOT NULL,
+    segment         TEXT NOT NULL,        -- Alts | AO | BBDI | IM
+    lead            TEXT NOT NULL,        -- RM username
+    deal_type       TEXT NOT NULL,        -- New Business | Additional Business
+    status          TEXT NOT NULL,        -- Pricing Issued | In Progress | (others)
+    aum_usd_m       NUMERIC NOT NULL,
+    ftes            INTEGER NOT NULL,
+    products        INTEGER NOT NULL,
+    activities      INTEGER NOT NULL
+);
+
+INSERT INTO deals VALUES
+('2026S-080892',     'Northwind Capital',     'Alts', 'steven.lake',     'New Business',        'Pricing Issued', 4200, 18, 6, 142),
+('2026S-079211',     'Pinegrove Asset Mgmt',  'AO',   'rex.dendingeri',  'Additional Business', 'Pricing Issued', 1850,  9, 4,  67),
+('2026S-080610',     'Halberd Wealth',        'BBDI', 'sofya.marcus',    'New Business',        'In Progress',     720,  6, 3,  41),
+('2026S-078819',     'Cardinal Strategies',   'Alts', 'max.newman',      'New Business',        'Pricing Issued', 3100, 14, 5,  98),
+('2026S-079312',     'Meridian Funds',        'BBDI', 'joseph.stewart',  'Additional Business', 'Pricing Issued', 8400, 22, 7, 184),
+('2022OPPTY-521319', 'Ashfield Holdings',     'BBDI', 'marko.reimer',    'New Business',        'In Progress',    1200,  8, 4,  73);
+
+CREATE TABLE fee_lines (
+    id              INTEGER PRIMARY KEY,
+    deal_id         TEXT NOT NULL,
+    line_seq        INTEGER NOT NULL,     -- ordering within deal
+    product         TEXT NOT NULL,
+    category        TEXT NOT NULL,
+    activity        TEXT NOT NULL,
+    fee_type        TEXT NOT NULL,        -- Mandatory | Voluntary | Pass Through
+    rate_type       TEXT NOT NULL,        -- bps | USD | EUR
+    floor_rate      NUMERIC NOT NULL,
+    std_rate        NUMERIC NOT NULL,
+    proposed_rate   NUMERIC NOT NULL,
+    volume          NUMERIC NOT NULL,
+    fees_usd_k      NUMERIC NOT NULL      -- annualized fee revenue, in $thousands
+);
+
+-- 18 canonical fee-line templates from the prototype's deal 2026S-080892.
+-- Each deal materializes a per-deal subset (by line_count) with a per-deal scale
+-- applied to volume + fees. Cross join + WHERE filter gives a compact, deterministic
+-- expansion (~76 rows total across the 6 deals).
+INSERT INTO fee_lines (id, deal_id, line_seq, product, category, activity, fee_type, rate_type, floor_rate, std_rate, proposed_rate, volume, fees_usd_k)
+SELECT
+    ROW_NUMBER() OVER (ORDER BY d.deal_order, b.line_seq) AS id,
+    d.deal_id,
+    b.line_seq,
+    b.product, b.category, b.activity, b.fee_type, b.rate_type,
+    b.floor_rate, b.std_rate, b.proposed_rate,
+    ROUND(b.volume * d.scale, 0) AS volume,
+    ROUND(b.fees_usd_k * d.scale, 0) AS fees_usd_k
+FROM (VALUES
+    ( 1, 'Fund Accounting', 'NAV Production',     'Daily NAV Calculation',    'Mandatory',    'bps',     0.8,     1.5,     1.1,  4200,  462),
+    ( 2, 'Fund Accounting', 'NAV Production',     'Estimate NAV',             'Mandatory',    'USD',  5000.0, 12000.0,  9000.0,    12,  108),
+    ( 3, 'Fund Accounting', 'Reconciliation',     'Cash Reconciliation',      'Mandatory',    'USD',   800.0,  1500.0,  1100.0,   252,  277),
+    ( 4, 'Custody',         'Safekeeping',        'Account Maintenance',      'Mandatory',    'bps',     0.3,     0.6,    0.45,  4200,  189),
+    ( 5, 'Custody',         'Settlement',         'SWIFT Messages',           'Pass Through', 'USD',     2.5,     4.0,     3.2, 18400,   59),
+    ( 6, 'Custody',         'Settlement',         'Trade Settlement DTC',     'Mandatory',    'USD',     8.0,    15.0,    11.0,  8200,   90),
+    ( 7, 'Middle Office',   'Trade Support',      'Trade Capture',            'Voluntary',    'USD',     6.0,    12.0,     9.0,  8200,   74),
+    ( 8, 'Middle Office',   'Collateral Mgmt',    'OTC Margin Calls',         'Voluntary',    'USD',    75.0,   150.0,   110.0,   480,   53),
+    ( 9, 'Performance',     'Reporting',          'GIPS Composite',           'Voluntary',    'USD', 18000.0, 35000.0, 24000.0,     4,   96),
+    (10, 'Reg Reporting',   'AIFMD',              'Annex IV Filing',          'Mandatory',    'EUR',  8000.0, 18000.0, 14000.0,     4,   60),
+    (11, 'Reg Reporting',   'Form PF',            'Quarterly Form PF',        'Mandatory',    'USD', 12000.0, 25000.0, 19000.0,     4,   76),
+    (12, 'Tax Services',    'US 1099',            'Form 1099 Generation',     'Pass Through', 'USD',     8.0,    15.0,    11.0,  2400,   26),
+    (13, 'Transfer Agency', 'Investor Servicing', 'Subscription Processing',  'Mandatory',    'USD',    45.0,    95.0,    68.0,  1200,   82),
+    (14, 'Transfer Agency', 'Investor Servicing', 'Redemption Processing',    'Mandatory',    'USD',    45.0,    95.0,    68.0,   980,   67),
+    (15, 'Transfer Agency', 'AML/KYC',            'Investor KYC Refresh',     'Mandatory',    'USD',   120.0,   220.0,   165.0,   340,   56),
+    (16, 'Reg Reporting',   'Form PF',            'PF Section 4',             'Voluntary',    'USD',  6000.0, 14000.0, 10000.0,     4,   40),
+    (17, 'Custody',         'Income Collection',  'Coupon Processing',        'Pass Through', 'bps',     0.2,     0.4,     0.3,  1800,   54),
+    (18, 'Performance',     'Attribution',        'Brinson Attribution',      'Voluntary',    'USD',  8000.0, 18000.0, 13000.0,    12,  156)
+) AS b(line_seq, product, category, activity, fee_type, rate_type, floor_rate, std_rate, proposed_rate, volume, fees_usd_k)
+CROSS JOIN (VALUES
+    ('2026S-080892',     1, 1.00, 18),
+    ('2026S-079211',     2, 0.44, 10),
+    ('2026S-080610',     3, 0.17,  6),
+    ('2026S-078819',     4, 0.74, 14),
+    ('2026S-079312',     5, 2.00, 18),
+    ('2022OPPTY-521319', 6, 0.29, 10)
+) AS d(deal_id, deal_order, scale, line_count)
+WHERE b.line_seq <= d.line_count;
+
+CREATE TABLE complexity_subscores (
+    deal_id           TEXT PRIMARY KEY,
+    instrument        INTEGER NOT NULL,
+    valuation         INTEGER NOT NULL,
+    regulatory        INTEGER NOT NULL,
+    operational       INTEGER NOT NULL,
+    data_interface    INTEGER NOT NULL,
+    change_velocity   INTEGER NOT NULL
+);
+
+INSERT INTO complexity_subscores VALUES
+('2026S-080892',     78, 65, 82, 71, 58, 44),
+('2026S-079211',     42, 38, 51, 47, 62, 35),
+('2026S-080610',     35, 28, 41, 38, 31, 52),
+('2026S-078819',     71, 58, 67, 63, 49, 41),
+('2026S-079312',     84, 79, 88, 81, 72, 38),
+('2022OPPTY-521319', 51, 45, 58, 49, 41, 47);
+
+CREATE TABLE reference_deals (
+    id          TEXT PRIMARY KEY,
+    client      TEXT NOT NULL,
+    similarity  NUMERIC NOT NULL,
+    won         BOOLEAN NOT NULL,
+    final_bps   NUMERIC NOT NULL,
+    complexity  INTEGER NOT NULL,
+    ftes        INTEGER NOT NULL
+);
+
+INSERT INTO reference_deals VALUES
+('2024S-031142', 'Comparable A', 0.94, TRUE,  4.2, 74, 17),
+('2023S-067881', 'Comparable B', 0.91, TRUE,  4.6, 78, 19),
+('2024S-014520', 'Comparable C', 0.88, FALSE, 5.1, 72, 16),
+('2023S-091203', 'Comparable D', 0.85, TRUE,  4.0, 81, 20),
+('2025S-008844', 'Comparable E', 0.82, FALSE, 5.4, 76, 18);

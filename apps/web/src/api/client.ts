@@ -26,22 +26,66 @@ export type RetrieveRequest = {
   top_k?: number
 }
 
+// ---------------------------------------------------------------------------
+// Deals (shape adopted from docs/requirements/ux/pricing-workbench.jsx)
+// ---------------------------------------------------------------------------
+
+export type Segment = 'Alts' | 'AO' | 'BBDI' | 'IM'
+export type DealStatus = 'Pricing Issued' | 'In Progress' | 'Won' | 'Lost'
+export type DealType = 'New Business' | 'Additional Business'
+
 export type Deal = {
   id: string
-  account_name: string
-  prospect_type: string
-  service_lines: string[]
-  aum_usd_m: number | null
-  stage: 'qualified' | 'proposal' | 'won' | 'lost'
-  quoted_fee_bps: number | null
-  close_date: string | null
-  competitor: string | null
-  loss_reason: string | null
+  client: string
+  segment: Segment
+  lead: string
+  deal_type: DealType
+  status: DealStatus
+  aum_usd_m: number
+  ftes: number
+  products: number
+  activities: number
 }
 
-export type Comparable = {
-  deal: Deal
+export type FeeType = 'Mandatory' | 'Voluntary' | 'Pass Through'
+export type RateType = 'bps' | 'USD' | 'EUR'
+
+export type FeeLine = {
+  id: number
+  deal_id: string
+  line_seq: number
+  product: string
+  category: string
+  activity: string
+  fee_type: FeeType
+  rate_type: RateType
+  floor_rate: number
+  std_rate: number
+  proposed_rate: number
+  volume: number
+  fees_usd_k: number          // annualized fee revenue, in $thousands
+  rev_share_pct: number       // share of this deal's total fees
+}
+
+export type Complexity = {
+  deal_id: string
+  instrument: number
+  valuation: number
+  regulatory: number
+  operational: number
+  data_interface: number
+  change_velocity: number
+  composite: number
+}
+
+export type ReferenceDeal = {
+  id: string
+  client: string
   similarity: number
+  won: boolean
+  final_bps: number
+  complexity: number
+  ftes: number
 }
 
 export type UnitCost = {
@@ -96,13 +140,14 @@ export const api = {
 
   retrieve: (req: RetrieveRequest) => post<RetrieveResponse>('/retrieve', req),
 
-  listDeals: (params?: { stage?: Deal['stage'] }) => {
-    const qs = params?.stage ? `?stage=${encodeURIComponent(params.stage)}` : ''
+  listDeals: (params?: { status?: DealStatus }) => {
+    const qs = params?.status ? `?status=${encodeURIComponent(params.status)}` : ''
     return get<Deal[]>(`/deals${qs}`)
   },
   getDeal: (id: string) => get<Deal>(`/deals/${encodeURIComponent(id)}`),
-  comparables: (id: string, top_k = 5) =>
-    get<Comparable[]>(`/comparables/${encodeURIComponent(id)}?top_k=${top_k}`),
+  feeLines: (deal_id: string) => get<FeeLine[]>(`/fee-lines/${encodeURIComponent(deal_id)}`),
+  complexity: (deal_id: string) => get<Complexity>(`/complexity/${encodeURIComponent(deal_id)}`),
+  referenceDeals: () => get<ReferenceDeal[]>('/reference-deals'),
 
   unitCosts: (params?: { service_line?: string }) => {
     const qs = params?.service_line ? `?service_line=${encodeURIComponent(params.service_line)}` : ''

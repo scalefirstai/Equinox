@@ -1,0 +1,645 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": "transparent"
+    },
+    "axis": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#0B2545",
+      "labelFont": "JetBrains Mono, Consolas, monospace",
+      "titleFont": "Source Serif 4, Georgia, serif",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleFontWeight": 600,
+      "gridColor": "#E5E9EE",
+      "domainColor": "#E5E9EE",
+      "tickColor": "#E5E9EE"
+    },
+    "background": "#FAFAFA",
+    "legend": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#0B2545",
+      "labelFont": "JetBrains Mono, Consolas, monospace",
+      "titleFont": "Source Serif 4, Georgia, serif"
+    },
+    "title": {
+      "color": "#0B2545",
+      "font": "Source Serif 4, Georgia, serif",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "anchor": "start"
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "name": "data-e19058455a1a03f2d89d9686c52283a9"
+      },
+      "mark": {
+        "type": "area",
+        "color": "#5EAEC0",
+        "opacity": 0.25
+      },
+      "encoding": {
+        "x": {
+          "field": "fee_bps",
+          "scale": {
+            "zero": false
+          },
+          "title": "Proposed fee (bps)",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "ci_low",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "title": "P(win)",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "ci_high"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-e19058455a1a03f2d89d9686c52283a9"
+      },
+      "mark": {
+        "type": "line",
+        "color": "#147A8B",
+        "interpolate": "monotone",
+        "strokeWidth": 2.5
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "fee_bps",
+            "format": ".1f",
+            "title": "Fee (bps)",
+            "type": "quantitative"
+          },
+          {
+            "field": "win_prob",
+            "format": ".0%",
+            "title": "P(win)",
+            "type": "quantitative"
+          },
+          {
+            "field": "ci_low",
+            "format": ".0%",
+            "title": "CI low",
+            "type": "quantitative"
+          },
+          {
+            "field": "ci_high",
+            "format": ".0%",
+            "title": "CI high",
+            "type": "quantitative"
+          },
+          {
+            "field": "expected_rev",
+            "format": ".2f",
+            "title": "Expected value (norm.)",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "fee_bps",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "win_prob",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-94b72e5e68b03d30ba3701155e8a3cfd"
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#0B2545",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "fee_bps",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-67ba7f41b1fd8b74b129d26a93942e9d"
+      },
+      "mark": {
+        "type": "point",
+        "color": "#0B2545",
+        "filled": true,
+        "size": 200,
+        "stroke": "white",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "fee_bps",
+            "format": ".1f",
+            "title": "Your fee (bps)",
+            "type": "quantitative"
+          },
+          {
+            "field": "win_prob",
+            "format": ".0%",
+            "title": "P(win) at this fee",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "fee_bps",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "win_prob",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-2ddfa24afe14c1428a79a096dfd8fcc8"
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "color": "#0B2545",
+        "dx": 10,
+        "dy": -12,
+        "fontSize": 11,
+        "fontWeight": 600
+      },
+      "encoding": {
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "fee_bps",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "win_prob",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-b67a213b83196c8fe201315c7a6a09e8"
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#E0A24C",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "fee_bps",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-c4cca116e4daf922c88628da5b243433"
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "color": "#E0A24C",
+        "dx": 6,
+        "dy": 0,
+        "fontSize": 10,
+        "fontWeight": 600
+      },
+      "encoding": {
+        "text": {
+          "value": "Cost floor"
+        },
+        "x": {
+          "field": "fee_bps",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    }
+  ],
+  "height": 320,
+  "title": "Win Probability vs Proposed Fee",
+  "width": 620,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-e19058455a1a03f2d89d9686c52283a9": [
+      {
+        "fee_bps": 1.5,
+        "win_prob": 0.9820137900379085,
+        "ci_low": 0.9020137900379085,
+        "ci_high": 1.0,
+        "expected_rev": 0.587835519608686
+      },
+      {
+        "fee_bps": 1.6326530612244898,
+        "win_prob": 0.9778551178468733,
+        "ci_low": 0.8978551178468733,
+        "ci_high": 1.0,
+        "expected_rev": 0.6371114336768906
+      },
+      {
+        "fee_bps": 1.7653061224489797,
+        "win_prob": 0.9727615711118918,
+        "ci_low": 0.8927615711118918,
+        "ci_high": 1.0,
+        "expected_rev": 0.6852884495886685
+      },
+      {
+        "fee_bps": 1.8979591836734695,
+        "win_prob": 0.9665365496686846,
+        "ci_low": 0.8865365496686847,
+        "ci_high": 1.0,
+        "expected_rev": 0.7320691894026232
+      },
+      {
+        "fee_bps": 2.0306122448979593,
+        "win_prob": 0.9589489099005237,
+        "ci_low": 0.8789489099005238,
+        "ci_high": 1.0,
+        "expected_rev": 0.7770866526399366
+      },
+      {
+        "fee_bps": 2.163265306122449,
+        "win_prob": 0.949730298594682,
+        "ci_low": 0.8697302985946821,
+        "ci_high": 1.0,
+        "expected_rev": 0.8198927713915177
+      },
+      {
+        "fee_bps": 2.295918367346939,
+        "win_prob": 0.9385741215545891,
+        "ci_low": 0.8585741215545891,
+        "ci_high": 1.0,
+        "expected_rev": 0.859947616398164
+      },
+      {
+        "fee_bps": 2.428571428571429,
+        "win_prob": 0.925137253216534,
+        "ci_low": 0.845137253216534,
+        "ci_high": 1.0,
+        "expected_rev": 0.8966109320220548
+      },
+      {
+        "fee_bps": 2.5612244897959187,
+        "win_prob": 0.9090459175314907,
+        "ci_low": 0.8290459175314907,
+        "ci_high": 0.9890459175314906,
+        "expected_rev": 0.9291384776985048
+      },
+      {
+        "fee_bps": 2.6938775510204085,
+        "win_prob": 0.8899074329031886,
+        "ci_low": 0.8099074329031887,
+        "ci_high": 0.9699074329031886,
+        "expected_rev": 0.9566865414043912
+      },
+      {
+        "fee_bps": 2.8265306122448983,
+        "win_prob": 0.8673295782885829,
+        "ci_low": 0.787329578288583,
+        "ci_high": 0.9473295782885829,
+        "expected_rev": 0.9783287801240207
+      },
+      {
+        "fee_bps": 2.959183673469388,
+        "win_prob": 0.8409490015935425,
+        "ci_low": 0.7609490015935425,
+        "ci_high": 0.9209490015935424,
+        "expected_rev": 0.9930898896728888
+      },
+      {
+        "fee_bps": 3.0918367346938775,
+        "win_prob": 0.8104691123763964,
+        "ci_low": 0.7304691123763964,
+        "ci_high": 0.8904691123763964,
+        "expected_rev": 1.0
+      },
+      {
+        "fee_bps": 3.2244897959183674,
+        "win_prob": 0.775706075752619,
+        "ci_low": 0.695706075752619,
+        "ci_high": 0.8557060757526189,
+        "expected_rev": 0.9981715307351212
+      },
+      {
+        "fee_bps": 3.357142857142857,
+        "win_prob": 0.7366388437429012,
+        "ci_low": 0.6566388437429013,
+        "ci_high": 0.8166388437429012,
+        "expected_rev": 0.9868960646558937
+      },
+      {
+        "fee_bps": 3.489795918367347,
+        "win_prob": 0.6934560086115628,
+        "ci_low": 0.6134560086115628,
+        "ci_high": 0.7734560086115627,
+        "expected_rev": 0.9657526864858028
+      },
+      {
+        "fee_bps": 3.622448979591837,
+        "win_prob": 0.6465895633206572,
+        "ci_low": 0.5665895633206572,
+        "ci_high": 0.7265895633206572,
+        "expected_rev": 0.9347122763899052
+      },
+      {
+        "fee_bps": 3.7551020408163267,
+        "win_prob": 0.5967247774778153,
+        "ci_low": 0.5167247774778153,
+        "ci_high": 0.6767247774778152,
+        "expected_rev": 0.8942167347357297
+      },
+      {
+        "fee_bps": 3.8877551020408165,
+        "win_prob": 0.5447776717922559,
+        "ci_low": 0.4647776717922559,
+        "ci_high": 0.6247776717922559,
+        "expected_rev": 0.8452110734765647
+      },
+      {
+        "fee_bps": 4.020408163265307,
+        "win_prob": 0.4918374599379158,
+        "ci_low": 0.41183745993791576,
+        "ci_high": 0.5718374599379158,
+        "expected_rev": 0.7891121459744299
+      },
+      {
+        "fee_bps": 4.153061224489797,
+        "win_prob": 0.4390796810205399,
+        "ci_low": 0.3590796810205399,
+        "ci_high": 0.5190796810205399,
+        "expected_rev": 0.7277105188366593
+      },
+      {
+        "fee_bps": 4.2857142857142865,
+        "win_prob": 0.3876638360307983,
+        "ci_low": 0.3076638360307983,
+        "ci_high": 0.4676638360307983,
+        "expected_rev": 0.6630182496953207
+      },
+      {
+        "fee_bps": 4.418367346938776,
+        "win_prob": 0.338633946224924,
+        "ci_low": 0.25863394622492397,
+        "ci_high": 0.418633946224924,
+        "expected_rev": 0.5970893037313583
+      },
+      {
+        "fee_bps": 4.551020408163266,
+        "win_prob": 0.29283956735837796,
+        "ci_low": 0.21283956735837795,
+        "ci_high": 0.372839567358378,
+        "expected_rev": 0.531845536237837
+      },
+      {
+        "fee_bps": 4.683673469387755,
+        "win_prob": 0.2508888137234613,
+        "ci_low": 0.17088881372346126,
+        "ci_high": 0.3308888137234613,
+        "expected_rev": 0.4689374169507253
+      },
+      {
+        "fee_bps": 4.816326530612245,
+        "win_prob": 0.21313642208431094,
+        "ci_low": 0.13313642208431092,
+        "ci_high": 0.29313642208431095,
+        "expected_rev": 0.409657181770029
+      },
+      {
+        "fee_bps": 4.948979591836735,
+        "win_prob": 0.17970206169760067,
+        "ci_low": 0.09970206169760067,
+        "ci_high": 0.2597020616976007,
+        "expected_rev": 0.3549079286871301
+      },
+      {
+        "fee_bps": 5.081632653061225,
+        "win_prob": 0.15050928366485147,
+        "ci_low": 0.07050928366485147,
+        "ci_high": 0.23050928366485146,
+        "expected_rev": 0.305220384301737
+      },
+      {
+        "fee_bps": 5.214285714285714,
+        "win_prob": 0.12533430503150772,
+        "ci_low": 0.04533430503150772,
+        "ci_high": 0.20533430503150774,
+        "expected_rev": 0.2608025063317251
+      },
+      {
+        "fee_bps": 5.346938775510204,
+        "win_prob": 0.10385541824364143,
+        "ci_low": 0.02385541824364143,
+        "ci_high": 0.18385541824364143,
+        "expected_rev": 0.22160591558542125
+      },
+      {
+        "fee_bps": 5.479591836734694,
+        "win_prob": 0.08569678597359012,
+        "ci_low": 0.005696785973590121,
+        "ci_high": 0.1656967859735901,
+        "expected_rev": 0.18739574395956868
+      },
+      {
+        "fee_bps": 5.612244897959184,
+        "win_prob": 0.07046346023112998,
+        "ci_low": 0.0,
+        "ci_high": 0.15046346023113,
+        "expected_rev": 0.15781473811079882
+      },
+      {
+        "fee_bps": 5.744897959183674,
+        "win_prob": 0.05776690077382549,
+        "ci_low": 0.0,
+        "ci_high": 0.1377669007738255,
+        "expected_rev": 0.132436704736127
+      },
+      {
+        "fee_bps": 5.877551020408164,
+        "win_prob": 0.047241818896253375,
+        "ci_low": 0.0,
+        "ci_high": 0.12724181889625338,
+        "expected_rev": 0.11080771445770891
+      },
+      {
+        "fee_bps": 6.010204081632653,
+        "win_prob": 0.03855592810274715,
+        "ci_low": 0.0,
+        "ci_high": 0.11855592810274715,
+        "expected_rev": 0.09247564302454749
+      },
+      {
+        "fee_bps": 6.142857142857143,
+        "win_prob": 0.0314143710315701,
+        "ci_low": 0.0,
+        "ci_high": 0.11141437103157009,
+        "expected_rev": 0.07700975884374037
+      },
+      {
+        "fee_bps": 6.275510204081633,
+        "win_prob": 0.025560448099428038,
+        "ci_low": 0.0,
+        "ci_high": 0.10556044809942804,
+        "expected_rev": 0.0640124548083186
+      },
+      {
+        "fee_bps": 6.408163265306123,
+        "win_prob": 0.020773980357301776,
+        "ci_low": 0.0,
+        "ci_high": 0.10077398035730178,
+        "expected_rev": 0.053125161545611574
+      },
+      {
+        "fee_bps": 6.540816326530613,
+        "win_prob": 0.016868314020945595,
+        "ci_low": 0.0,
+        "ci_high": 0.09686831402094559,
+        "expected_rev": 0.04403019512389437
+      },
+      {
+        "fee_bps": 6.673469387755103,
+        "win_prob": 0.013686679397564643,
+        "ci_low": 0.0,
+        "ci_high": 0.09368667939756464,
+        "expected_rev": 0.036449933969436
+      },
+      {
+        "fee_bps": 6.806122448979592,
+        "win_prob": 0.01109837761146507,
+        "ci_low": 0.0,
+        "ci_high": 0.09109837761146507,
+        "expected_rev": 0.03014437156916156
+      },
+      {
+        "fee_bps": 6.938775510204082,
+        "win_prob": 0.008995088214235477,
+        "ci_low": 0.0,
+        "ci_high": 0.08899508821423548,
+        "expected_rev": 0.024907792714294646
+      },
+      {
+        "fee_bps": 7.071428571428572,
+        "win_prob": 0.007287462594489513,
+        "ci_low": 0.0,
+        "ci_high": 0.08728746259448951,
+        "expected_rev": 0.020565083467476833
+      },
+      {
+        "fee_bps": 7.204081632653062,
+        "win_prob": 0.0059020815810473274,
+        "ci_low": 0.0,
+        "ci_high": 0.08590208158104733,
+        "expected_rev": 0.016968006136209877
+      },
+      {
+        "fee_bps": 7.336734693877552,
+        "win_prob": 0.004778800213275528,
+        "ci_low": 0.0,
+        "ci_high": 0.08477880021327552,
+        "expected_rev": 0.01399164147306453
+      },
+      {
+        "fee_bps": 7.469387755102042,
+        "win_prob": 0.0038684693021373176,
+        "ci_low": 0.0,
+        "ci_high": 0.08386846930213732,
+        "expected_rev": 0.011531110642503242
+      },
+      {
+        "fee_bps": 7.602040816326531,
+        "win_prob": 0.003131005052221713,
+        "ci_low": 0.0,
+        "ci_high": 0.08313100505222172,
+        "expected_rev": 0.009498629420793249
+      },
+      {
+        "fee_bps": 7.734693877551021,
+        "win_prob": 0.0025337694371117335,
+        "ci_low": 0.0,
+        "ci_high": 0.08253376943711173,
+        "expected_rev": 0.007820908451253323
+      },
+      {
+        "fee_bps": 7.86734693877551,
+        "win_prob": 0.0020502215302119152,
+        "ci_low": 0.0,
+        "ci_high": 0.08205022153021192,
+        "expected_rev": 0.00643688975888854
+      },
+      {
+        "fee_bps": 8.0,
+        "win_prob": 0.0016588010801744215,
+        "ci_low": 0.0,
+        "ci_high": 0.08165880108017443,
+        "expected_rev": 0.005295796344389496
+      }
+    ],
+    "data-94b72e5e68b03d30ba3701155e8a3cfd": [
+      {
+        "fee_bps": 3.8
+      }
+    ],
+    "data-67ba7f41b1fd8b74b129d26a93942e9d": [
+      {
+        "fee_bps": 3.7551020408163267,
+        "win_prob": 0.5967247774778153
+      }
+    ],
+    "data-2ddfa24afe14c1428a79a096dfd8fcc8": [
+      {
+        "fee_bps": 3.7551020408163267,
+        "win_prob": 0.5967247774778153,
+        "label": "60% at 3.8 bps"
+      }
+    ],
+    "data-b67a213b83196c8fe201315c7a6a09e8": [
+      {
+        "fee_bps": 2.2
+      }
+    ],
+    "data-c4cca116e4daf922c88628da5b243433": [
+      {
+        "fee_bps": 2.2,
+        "y": 0.05
+      }
+    ]
+  }
+}

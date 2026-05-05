@@ -13,22 +13,22 @@ import { api } from '@/api/client'
 
 const SURFACES = [
   {
-    to: '/ddq-author',
+    to: '/active-deals' as const,
+    title: 'Active Deals',
+    desc: 'Pipeline overview + filterable deal list. Click through to the Deal Workbench for per-deal pricing analysis.',
+  },
+  {
+    to: '/ddq-author' as const,
     title: 'DDQ Author',
     desc: 'Centerpiece (spec v3 §5 Surface 1). Hybrid retrieval + LLM drafting with citation enforcement + SME review.',
     primary: true,
   },
   {
-    to: '/deal-workspace',
-    title: 'Deal Workspace',
-    desc: 'RFP intake + initial-quote pricing (spec v3 §5 Surface 2). Comparable deals, cost-floor, policy guardrails.',
-  },
-  {
-    to: '/cost-to-serve',
+    to: '/cost-to-serve' as const,
     title: 'Cost-to-Serve Studio',
     desc: 'Service-line owners maintain unit costs (spec v3 §5 Surface 3). Freshness dashboards.',
   },
-] as const
+]
 
 export function HomePage() {
   const health = useQuery({

@@ -27,12 +27,13 @@ Per spec v3 §0:
 - **Cost-to-serve** — owner-maintained unit-cost build-up; floor for recommended pricing (no billing data → no automated reconciliation)
 - **Citation grounding** — every LLM-drafted claim must point to a chunk_id; uncited claims are rejected by the validator
 
-## Surfaces (per v3 §5)
+## Surfaces (per v3 §5 + §11 row 12 update 2026-05-05)
 
-1. **DDQ Author (centerpiece)** — left = questionnaire tree; center = drafting editor with inline citations; right = source viewer. Bulk operations + SME review queue + submission packaging.
-2. **Deal Workspace** — RFP intake; Pricing tab shows comparable deals + cost floor + policy guardrails (Phase 1) and recommended price band (Phase 2).
-3. **Cost-to-Serve Studio** — service-line owners maintain unit costs; freshness dashboards.
-4. **Model Studio** — Phase 2+ only.
+1. **Active Deals** — pipeline overview / KPIs / filterable deal list. Click-through to Deal Workbench.
+2. **Deal Workbench** — per-deal detail. DealSelector + DealHeader + 5 panels (FeeLedger / ComplexityPanel / PriceCurve / ReferencePanel / SimulationPanel). Data shapes adopted from `docs/requirements/ux/pricing-workbench.jsx` (per §11 row 13). Aesthetic stays MUI + BNY navy + Avenir Next.
+3. **DDQ Author (centerpiece)** — questionnaire tree + drafting editor + source viewer. Bulk operations + SME review + submission packaging (spec v3 §5 Surface 1, §7).
+4. **Cost-to-Serve Studio** — service-line owners maintain unit costs (spec v3 §5 Surface 3); freshness dashboards.
+5. **Model Studio** — Phase 2+ only.
 
 ## Services (per v3 §6)
 
@@ -58,6 +59,7 @@ External / given (do not build, do not threat-model): ACE (orchestration tier in
 - §11 row 8 — Power BI parallel run
 
 Decided 2026-05-04: row 9 (combined rfp-ddq-svc), row 10 (MUI v6), row 11 (DuckDB embedded).
+Decided 2026-05-05: row 12 (4-surface map: Active Deals + Deal Workbench + DDQ Author + Cost-to-Serve), row 13 (Deal Workbench data shapes adopted from `docs/requirements/ux/pricing-workbench.jsx`; aesthetic kept on MUI + BNY navy + Avenir Next).
 
 ## Adoption state
 

@@ -1,0 +1,1055 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": "transparent"
+    },
+    "axis": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#0B2545",
+      "labelFont": "JetBrains Mono, Consolas, monospace",
+      "titleFont": "Source Serif 4, Georgia, serif",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleFontWeight": 600,
+      "gridColor": "#E5E9EE",
+      "domainColor": "#E5E9EE",
+      "tickColor": "#E5E9EE"
+    },
+    "background": "#FAFAFA",
+    "legend": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#0B2545",
+      "labelFont": "JetBrains Mono, Consolas, monospace",
+      "titleFont": "Source Serif 4, Georgia, serif"
+    },
+    "title": {
+      "color": "#0B2545",
+      "font": "Source Serif 4, Georgia, serif",
+      "fontSize": 14,
+      "fontWeight": 600,
+      "anchor": "start"
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "name": "data-278422cf42a2c005516f4812858a4718"
+      },
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "stroke": "white",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "color": {
+          "field": "outcome",
+          "legend": {
+            "orient": "top-right",
+            "title": "Outcome"
+          },
+          "scale": {
+            "domain": [
+              "won",
+              "lost"
+            ],
+            "range": [
+              "#2A9D8F",
+              "#C25450"
+            ]
+          },
+          "type": "nominal"
+        },
+        "opacity": {
+          "condition": {
+            "param": "param_49ca7c54da862deb",
+            "value": 0.85
+          },
+          "value": 0.15
+        },
+        "size": {
+          "field": "similarity",
+          "legend": {
+            "orient": "top-right",
+            "title": "Similarity"
+          },
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "range": [
+              60,
+              360
+            ]
+          },
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "deal_id",
+            "title": "Deal",
+            "type": "nominal"
+          },
+          {
+            "field": "aum_usd_m",
+            "format": ",.0f",
+            "title": "AUM ($M)",
+            "type": "quantitative"
+          },
+          {
+            "field": "total_fee_bps",
+            "format": ".1f",
+            "title": "Fee (bps)",
+            "type": "quantitative"
+          },
+          {
+            "field": "outcome",
+            "title": "Outcome",
+            "type": "nominal"
+          },
+          {
+            "field": "competitor",
+            "title": "Competitor",
+            "type": "nominal"
+          },
+          {
+            "field": "service_lines",
+            "title": "Service lines",
+            "type": "nominal"
+          },
+          {
+            "field": "similarity",
+            "format": ".0%",
+            "title": "Similarity",
+            "type": "quantitative"
+          },
+          {
+            "field": "close_quarter",
+            "title": "Closed",
+            "type": "nominal"
+          }
+        ],
+        "x": {
+          "axis": {
+            "format": "~s"
+          },
+          "field": "aum_usd_m",
+          "scale": {
+            "padding": 12,
+            "type": "log",
+            "zero": false
+          },
+          "title": "Prospect AUM ($M)",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "total_fee_bps",
+          "scale": {
+            "padding": 12,
+            "zero": false
+          },
+          "title": "Quoted fee (bps)",
+          "type": "quantitative"
+        }
+      },
+      "name": "view_a0df83fd091ff0de_0"
+    },
+    {
+      "data": {
+        "name": "data-4dee103a02b595336014ccdcfe867e4d"
+      },
+      "mark": {
+        "type": "point",
+        "color": "#0B2545",
+        "filled": true,
+        "shape": "diamond",
+        "size": 400,
+        "stroke": "white",
+        "strokeWidth": 2.5
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "aum_usd_m",
+            "format": ",.0f",
+            "title": "Your AUM ($M)",
+            "type": "quantitative"
+          },
+          {
+            "field": "proposed_bps",
+            "format": ".1f",
+            "title": "Your proposal (bps)",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "aum_usd_m",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "proposed_bps",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-4dee103a02b595336014ccdcfe867e4d"
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "color": "#0B2545",
+        "dx": 12,
+        "dy": -12,
+        "fontSize": 11,
+        "fontWeight": 600
+      },
+      "encoding": {
+        "text": {
+          "value": "Current RFP"
+        },
+        "x": {
+          "field": "aum_usd_m",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "proposed_bps",
+          "type": "quantitative"
+        }
+      }
+    }
+  ],
+  "height": 420,
+  "params": [
+    {
+      "name": "param_49ca7c54da862deb",
+      "select": {
+        "type": "point",
+        "fields": [
+          "outcome"
+        ]
+      },
+      "bind": "legend",
+      "views": [
+        "view_a0df83fd091ff0de_0"
+      ]
+    }
+  ],
+  "title": "Comparable Historical Deals",
+  "width": 600,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-278422cf42a2c005516f4812858a4718": [
+      {
+        "deal_id": "D-0000",
+        "aum_usd_m": 12293.663771350688,
+        "total_fee_bps": 4.148922152223942,
+        "outcome": "lost",
+        "competitor": "Citco",
+        "service_lines": "Custody only",
+        "similarity": 0.773933893066835,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0001",
+        "aum_usd_m": 1530.9880022984867,
+        "total_fee_bps": 3.1114233081925042,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.7669782084681102,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0002",
+        "aum_usd_m": 20807.23555457869,
+        "total_fee_bps": 3.8440210174521567,
+        "outcome": "won",
+        "competitor": "JPM",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.8114225643855894,
+        "close_quarter": "2025-Q1"
+      },
+      {
+        "deal_id": "D-0003",
+        "aum_usd_m": 7636.4880847245995,
+        "total_fee_bps": 2.4084355789686036,
+        "outcome": "lost",
+        "competitor": "JPM",
+        "service_lines": "Full stack",
+        "similarity": 0.46540428336232825,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0004",
+        "aum_usd_m": 179.58863077258243,
+        "total_fee_bps": 3.3154409630199035,
+        "outcome": "won",
+        "competitor": "\u2014",
+        "service_lines": "Custody only",
+        "similarity": 0.7578805325288029,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0005",
+        "aum_usd_m": 43070.54323545238,
+        "total_fee_bps": 2.575312843576567,
+        "outcome": "lost",
+        "competitor": "JPM",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.4269464088525586,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0006",
+        "aum_usd_m": 11352.12580547152,
+        "total_fee_bps": 1.6093013375631584,
+        "outcome": "lost",
+        "competitor": "Northern Trust",
+        "service_lines": "Full stack",
+        "similarity": 0.7770866540693964,
+        "close_quarter": "2025-Q1"
+      },
+      {
+        "deal_id": "D-0007",
+        "aum_usd_m": 13254.813585928658,
+        "total_fee_bps": 3.945049385825482,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Full stack",
+        "similarity": 0.576244280284843,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0008",
+        "aum_usd_m": 221.7720485854035,
+        "total_fee_bps": 3.1390646812489944,
+        "outcome": "lost",
+        "competitor": "Northern Trust",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.6126303979760871,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0009",
+        "aum_usd_m": 1644.5308781268257,
+        "total_fee_bps": 3.5526791565233533,
+        "outcome": "won",
+        "competitor": "JPM",
+        "service_lines": "Custody only",
+        "similarity": 0.46749025495020585,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0010",
+        "aum_usd_m": 1002.6622529200216,
+        "total_fee_bps": 4.272698922839882,
+        "outcome": "won",
+        "competitor": "\u2014",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.6161095057925712,
+        "close_quarter": "2024-Q1"
+      },
+      {
+        "deal_id": "D-0011",
+        "aum_usd_m": 31788.165826136013,
+        "total_fee_bps": 3.774464005474554,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Custody only",
+        "similarity": 0.6301412896275053,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0012",
+        "aum_usd_m": 5475.651811672479,
+        "total_fee_bps": 4.310008405296562,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Custody only",
+        "similarity": 0.5452815087499435,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0013",
+        "aum_usd_m": 16651.614799519593,
+        "total_fee_bps": 3.095683414937435,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Custody only",
+        "similarity": 0.20872046404580522,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0014",
+        "aum_usd_m": 1574.7743661986808,
+        "total_fee_bps": 2.9482168620880462,
+        "outcome": "won",
+        "competitor": "Citco",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.333184633322196,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0015",
+        "aum_usd_m": 410.71876819646775,
+        "total_fee_bps": 3.6043311400853724,
+        "outcome": "won",
+        "competitor": "Citco",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.6716122254687058,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0016",
+        "aum_usd_m": 3143.2500051908755,
+        "total_fee_bps": 1.0885181149759322,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Custody only",
+        "similarity": 0.9916617919748889,
+        "close_quarter": "2025-Q1"
+      },
+      {
+        "deal_id": "D-0017",
+        "aum_usd_m": 148.69850133332,
+        "total_fee_bps": 1.822350561163296,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.3257445616820801,
+        "close_quarter": "2024-Q1"
+      },
+      {
+        "deal_id": "D-0018",
+        "aum_usd_m": 17163.43321151884,
+        "total_fee_bps": 1.3778392933898453,
+        "outcome": "lost",
+        "competitor": "JPM",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.613622132684397,
+        "close_quarter": "2025-Q1"
+      },
+      {
+        "deal_id": "D-0019",
+        "aum_usd_m": 5075.675836566916,
+        "total_fee_bps": 1.992206278069053,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Custody only",
+        "similarity": 0.7121093392901707,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0020",
+        "aum_usd_m": 11138.761324961164,
+        "total_fee_bps": 3.8456328479436586,
+        "outcome": "lost",
+        "competitor": "Citco",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.687962250284167,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0021",
+        "aum_usd_m": 906.1917707009305,
+        "total_fee_bps": 2.3451632883107214,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.81854312399022,
+        "close_quarter": "2025-Q1"
+      },
+      {
+        "deal_id": "D-0022",
+        "aum_usd_m": 41771.94195654864,
+        "total_fee_bps": 2.584307024584983,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Custody only",
+        "similarity": 0.7574014815580253,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0023",
+        "aum_usd_m": 25788.55615214672,
+        "total_fee_bps": 4.995491508629511,
+        "outcome": "lost",
+        "competitor": "\u2014",
+        "service_lines": "Full stack",
+        "similarity": 0.4375744352454633,
+        "close_quarter": "2025-Q1"
+      },
+      {
+        "deal_id": "D-0024",
+        "aum_usd_m": 12636.751408832886,
+        "total_fee_bps": 2.7707398078842562,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.9676125807219471,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0025",
+        "aum_usd_m": 335.3702319186873,
+        "total_fee_bps": 4.7748644424938265,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Full stack",
+        "similarity": 0.7133210319553818,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0026",
+        "aum_usd_m": 1820.315679972955,
+        "total_fee_bps": 2.2148912349672747,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Full stack",
+        "similarity": 0.9021156195998198,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0027",
+        "aum_usd_m": 131.30164514675565,
+        "total_fee_bps": 3.5769063686976628,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.6148037117101816,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0028",
+        "aum_usd_m": 260.9646177552886,
+        "total_fee_bps": 2.444994634550473,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.7588333643974537,
+        "close_quarter": "2025-Q1"
+      },
+      {
+        "deal_id": "D-0029",
+        "aum_usd_m": 6986.057787933074,
+        "total_fee_bps": 2.8720840416128244,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.9420707844249495,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0030",
+        "aum_usd_m": 10253.16203939003,
+        "total_fee_bps": 4.473174046155021,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.48420234157482517,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0031",
+        "aum_usd_m": 40952.10948002657,
+        "total_fee_bps": 0.8,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.8496128203316468,
+        "close_quarter": "2024-Q1"
+      },
+      {
+        "deal_id": "D-0032",
+        "aum_usd_m": 758.1034394016651,
+        "total_fee_bps": 4.244274560872297,
+        "outcome": "lost",
+        "competitor": "JPM",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.5789535787964786,
+        "close_quarter": "2024-Q1"
+      },
+      {
+        "deal_id": "D-0033",
+        "aum_usd_m": 1000.5555522792737,
+        "total_fee_bps": 3.932757481376946,
+        "outcome": "won",
+        "competitor": "JPM",
+        "service_lines": "Full stack",
+        "similarity": 0.7668823854092203,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0034",
+        "aum_usd_m": 1852.6811824766064,
+        "total_fee_bps": 2.6878498548910836,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Custody only",
+        "similarity": 0.5942458425778128,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0035",
+        "aum_usd_m": 324.7675802568051,
+        "total_fee_bps": 1.7220472029978922,
+        "outcome": "lost",
+        "competitor": "Northern Trust",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.2920727733881932,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0036",
+        "aum_usd_m": 224.27871771272706,
+        "total_fee_bps": 3.895744891477685,
+        "outcome": "lost",
+        "competitor": "JPM",
+        "service_lines": "Full stack",
+        "similarity": 0.45151765192009957,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0037",
+        "aum_usd_m": 1924.8784075649894,
+        "total_fee_bps": 2.7733892170676704,
+        "outcome": "won",
+        "competitor": "\u2014",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.6364051543523092,
+        "close_quarter": "2025-Q1"
+      },
+      {
+        "deal_id": "D-0038",
+        "aum_usd_m": 409.8785983921415,
+        "total_fee_bps": 4.041950123165369,
+        "outcome": "won",
+        "competitor": "\u2014",
+        "service_lines": "Custody only",
+        "similarity": 0.6338869218707156,
+        "close_quarter": "2025-Q1"
+      },
+      {
+        "deal_id": "D-0039",
+        "aum_usd_m": 6434.247843244321,
+        "total_fee_bps": 3.3880436680399866,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Full stack",
+        "similarity": 0.38508462025522927,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0040",
+        "aum_usd_m": 1514.642647321549,
+        "total_fee_bps": 5.788397393562693,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.754353361612528,
+        "close_quarter": "2024-Q1"
+      },
+      {
+        "deal_id": "D-0041",
+        "aum_usd_m": 17710.512521920937,
+        "total_fee_bps": 2.890432782730918,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.5401539835787459,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0042",
+        "aum_usd_m": 7775.2753058010585,
+        "total_fee_bps": 1.899888777707567,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.6043467353547202,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0043",
+        "aum_usd_m": 697.2522617897499,
+        "total_fee_bps": 3.8979689094193892,
+        "outcome": "won",
+        "competitor": "JPM",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.6755983826452666,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0044",
+        "aum_usd_m": 17664.50466462193,
+        "total_fee_bps": 3.533864918430358,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Custody only",
+        "similarity": 0.7213255350847975,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0045",
+        "aum_usd_m": 14888.939501414285,
+        "total_fee_bps": 5.151003475764202,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.5354587478116407,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0046",
+        "aum_usd_m": 1112.2223639509973,
+        "total_fee_bps": 4.755298257265968,
+        "outcome": "lost",
+        "competitor": "Northern Trust",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.6722326581382984,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0047",
+        "aum_usd_m": 600.4624868983827,
+        "total_fee_bps": 4.166073718625816,
+        "outcome": "won",
+        "competitor": "JPM",
+        "service_lines": "Full stack",
+        "similarity": 0.11487531480788118,
+        "close_quarter": "2024-Q1"
+      },
+      {
+        "deal_id": "D-0048",
+        "aum_usd_m": 6962.061586367699,
+        "total_fee_bps": 5.395802689487656,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Custody only",
+        "similarity": 0.16964726257581905,
+        "close_quarter": "2024-Q1"
+      },
+      {
+        "deal_id": "D-0049",
+        "aum_usd_m": 238.41397340532131,
+        "total_fee_bps": 2.1225322122244683,
+        "outcome": "lost",
+        "competitor": "Citco",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.8988289470103318,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0050",
+        "aum_usd_m": 346.53902302497096,
+        "total_fee_bps": 2.8424222101455157,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Full stack",
+        "similarity": 0.5076891371612771,
+        "close_quarter": "2024-Q1"
+      },
+      {
+        "deal_id": "D-0051",
+        "aum_usd_m": 104.68347441723265,
+        "total_fee_bps": 2.5968302435339505,
+        "outcome": "won",
+        "competitor": "\u2014",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.5764274974175334,
+        "close_quarter": "2024-Q1"
+      },
+      {
+        "deal_id": "D-0052",
+        "aum_usd_m": 13325.877580340139,
+        "total_fee_bps": 2.7168575298051927,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.2385421799485077,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0053",
+        "aum_usd_m": 6238.74612029563,
+        "total_fee_bps": 1.4341101995816217,
+        "outcome": "lost",
+        "competitor": "Citco",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.5828459618603657,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0054",
+        "aum_usd_m": 8015.793532533402,
+        "total_fee_bps": 4.218027368852835,
+        "outcome": "lost",
+        "competitor": "\u2014",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.7585386196148013,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0055",
+        "aum_usd_m": 12822.372335614824,
+        "total_fee_bps": 2.956497708933923,
+        "outcome": "won",
+        "competitor": "\u2014",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.9070391146852018,
+        "close_quarter": "2024-Q1"
+      },
+      {
+        "deal_id": "D-0056",
+        "aum_usd_m": 1734.093833826082,
+        "total_fee_bps": 1.4691494095102238,
+        "outcome": "won",
+        "competitor": "Citco",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.9860340320419995,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0057",
+        "aum_usd_m": 3432.4263640276245,
+        "total_fee_bps": 2.017508917587598,
+        "outcome": "lost",
+        "competitor": "Citco",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.2601330028641673,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0058",
+        "aum_usd_m": 238.47996261593505,
+        "total_fee_bps": 4.22568381794687,
+        "outcome": "won",
+        "competitor": "JPM",
+        "service_lines": "Full stack",
+        "similarity": 0.5644247651607985,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0059",
+        "aum_usd_m": 203.81267945736306,
+        "total_fee_bps": 4.980607835487994,
+        "outcome": "won",
+        "competitor": "Citco",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.6742876567064414,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0060",
+        "aum_usd_m": 6378.051135398858,
+        "total_fee_bps": 6.154016849318219,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Custody only",
+        "similarity": 0.7100613090051372,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0061",
+        "aum_usd_m": 1870.5088037238816,
+        "total_fee_bps": 7.597819525434325,
+        "outcome": "lost",
+        "competitor": "JPM",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.8192855796438852,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0062",
+        "aum_usd_m": 3358.4391776329353,
+        "total_fee_bps": 4.022331960336631,
+        "outcome": "lost",
+        "competitor": "JPM",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.577893241397806,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0063",
+        "aum_usd_m": 11627.782912697829,
+        "total_fee_bps": 1.8949975574484095,
+        "outcome": "won",
+        "competitor": "\u2014",
+        "service_lines": "Custody only",
+        "similarity": 0.4795507083901876,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0064",
+        "aum_usd_m": 5172.96409469504,
+        "total_fee_bps": 0.8,
+        "outcome": "lost",
+        "competitor": "Northern Trust",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.5098703677802695,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0065",
+        "aum_usd_m": 3123.664498968673,
+        "total_fee_bps": 3.8263967327483934,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.3086464817270152,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0066",
+        "aum_usd_m": 3234.8886340284157,
+        "total_fee_bps": 2.308924666361759,
+        "outcome": "lost",
+        "competitor": "JPM",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.4278911011309175,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0067",
+        "aum_usd_m": 661.7062927739678,
+        "total_fee_bps": 3.072300256317725,
+        "outcome": "lost",
+        "competitor": "Northern Trust",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.6742570373186721,
+        "close_quarter": "2025-Q1"
+      },
+      {
+        "deal_id": "D-0068",
+        "aum_usd_m": 121.11785011244463,
+        "total_fee_bps": 3.0181020353162378,
+        "outcome": "won",
+        "competitor": "State Street",
+        "service_lines": "Custody only",
+        "similarity": 0.9185178211866253,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0069",
+        "aum_usd_m": 1510.5564196865894,
+        "total_fee_bps": 3.3491516737388474,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Fund Admin, Asset Servicing",
+        "similarity": 0.8998558872881297,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0070",
+        "aum_usd_m": 379.6458148149349,
+        "total_fee_bps": 5.218558738118882,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Full stack",
+        "similarity": 0.8885114675160115,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0071",
+        "aum_usd_m": 1267.7316647743876,
+        "total_fee_bps": 3.788959793006527,
+        "outcome": "lost",
+        "competitor": "State Street",
+        "service_lines": "Custody only",
+        "similarity": 0.529100113458973,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0072",
+        "aum_usd_m": 20145.97533136789,
+        "total_fee_bps": 2.986654738798622,
+        "outcome": "lost",
+        "competitor": "Northern Trust",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.5832317160887256,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0073",
+        "aum_usd_m": 428.1900900407069,
+        "total_fee_bps": 2.260593762492938,
+        "outcome": "lost",
+        "competitor": "Northern Trust",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.8845171539905828,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0074",
+        "aum_usd_m": 143.68697525108894,
+        "total_fee_bps": 1.5082186566457567,
+        "outcome": "lost",
+        "competitor": "Northern Trust",
+        "service_lines": "Asset Servicing only",
+        "similarity": 0.9644362126882577,
+        "close_quarter": "2024-Q3"
+      },
+      {
+        "deal_id": "D-0075",
+        "aum_usd_m": 575.0909170862863,
+        "total_fee_bps": 2.9912479747595198,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.8255690046062313,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0076",
+        "aum_usd_m": 620.4447955926545,
+        "total_fee_bps": 3.586893485063338,
+        "outcome": "lost",
+        "competitor": "JPM",
+        "service_lines": "Full stack",
+        "similarity": 0.3581687645998645,
+        "close_quarter": "2024-Q4"
+      },
+      {
+        "deal_id": "D-0077",
+        "aum_usd_m": 6125.966108369505,
+        "total_fee_bps": 5.838949502083051,
+        "outcome": "won",
+        "competitor": "Northern Trust",
+        "service_lines": "Custody only",
+        "similarity": 0.6475825969171929,
+        "close_quarter": "2024-Q2"
+      },
+      {
+        "deal_id": "D-0078",
+        "aum_usd_m": 3191.4409357764835,
+        "total_fee_bps": 3.6311882866656044,
+        "outcome": "won",
+        "competitor": "\u2014",
+        "service_lines": "Full stack",
+        "similarity": 0.5960738396033648,
+        "close_quarter": "2025-Q2"
+      },
+      {
+        "deal_id": "D-0079",
+        "aum_usd_m": 13077.51312548596,
+        "total_fee_bps": 4.640877766056086,
+        "outcome": "lost",
+        "competitor": "\u2014",
+        "service_lines": "Custody, Fund Admin",
+        "similarity": 0.8156975458007667,
+        "close_quarter": "2025-Q2"
+      }
+    ],
+    "data-4dee103a02b595336014ccdcfe867e4d": [
+      {
+        "aum_usd_m": 4200.0,
+        "proposed_bps": 3.8
+      }
+    ]
+  }
+}

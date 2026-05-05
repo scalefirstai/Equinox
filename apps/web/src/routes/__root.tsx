@@ -32,25 +32,13 @@ export function RootLayout() {
             <Link to="/" style={linkStyle} activeProps={{ style: activeLinkStyle }}>
               Overview
             </Link>
-            <Link
-              to="/ddq-author"
-              style={linkStyle}
-              activeProps={{ style: activeLinkStyle }}
-            >
+            <Link to="/active-deals" style={linkStyle} activeProps={{ style: activeLinkStyle }}>
+              Active Deals
+            </Link>
+            <Link to="/ddq-author" style={linkStyle} activeProps={{ style: activeLinkStyle }}>
               DDQ Author
             </Link>
-            <Link
-              to="/deal-workspace"
-              style={linkStyle}
-              activeProps={{ style: activeLinkStyle }}
-            >
-              Deal Workspace
-            </Link>
-            <Link
-              to="/cost-to-serve"
-              style={linkStyle}
-              activeProps={{ style: activeLinkStyle }}
-            >
+            <Link to="/cost-to-serve" style={linkStyle} activeProps={{ style: activeLinkStyle }}>
               Cost-to-Serve
             </Link>
           </Box>
